@@ -130,9 +130,13 @@
   .ps{font-size:18px;line-height:1.5;color:var(--body-ink);margin:0}
 
   /* ===== Our Solution Split (S15) ===== */
-  .sol-split{display:grid;grid-template-columns:0.86fr 1.14fr;gap:36px;align-items:stretch}
+  .sol-split{display:grid;grid-template-columns:0.84fr 1.16fr;gap:36px;align-items:stretch}
   .sol-img{background:var(--bg2);border:1px solid var(--gold-line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
-  .sol-img img{width:100%;height:336px;object-fit:cover;object-position:center 55%;border-radius:10px;display:block}
+  .sol-img img{width:100%;height:404px;object-fit:cover;object-position:center 55%;border-radius:10px;display:block}
+  .sol-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sol-legend span{background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-size:15.5px;color:var(--ink);font-weight:600}
+  .sol-legend b{margin-right:6px}
+  .ink-t{color:var(--ink);font-weight:700}
   .sol-pillars{display:flex;flex-direction:column;gap:18px;justify-content:center}
   .pillar{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:22px 28px;border-left:6px solid var(--gold)}
   .pillar.teal{border-left-color:var(--teal)}
@@ -145,10 +149,12 @@
   /* ===== Scenarios Split (S26) ===== */
   .scen-split{display:grid;grid-template-columns:1.28fr 0.72fr;gap:34px;align-items:stretch}
   .scen-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .scard{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:24px 26px;border-top:5px solid var(--ink)}
+  .scard{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:22px 24px;border-top:5px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
   .scard.gold{border-top-color:var(--gold)} .scard.teal{border-top-color:var(--teal)} .scard.coral{border-top-color:var(--coral)}
-  .scard h4{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 12px}
+  .scard h4{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 10px}
   .scard p{font-size:19px;line-height:1.5;color:var(--body-ink);margin:0}
+  .smeta{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:5px}
+  .smeta span{font-size:16.5px;color:var(--ink);line-height:1.35}
   .scen-photo{background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
   .scen-photo img{width:100%;height:330px;object-fit:cover;border-radius:10px;display:block}
   .kpi-mini{display:flex;flex-direction:column;gap:12px}
@@ -492,29 +498,12 @@
       <div class="sol-split">
         <div class="sol-img">
           <img src="assets/orig_media/sensadress_body_v2.jpeg" alt="SensaDress 產品概念視覺">
-          <svg viewBox="0 0 600 132" style="width:100%;height:auto;display:block;background:#0B1524;border:1px solid rgba(244,236,217,0.14);border-radius:10px">
-      <text x="16" y="23" font-size="13.5" font-weight="700" fill="#E0B262" font-family="Noto Sans TC,sans-serif">結構對照示意（對應上圖實體配置）</text>
-      <rect x="16" y="34" width="290" height="17" rx="8" fill="rgba(244,236,217,0.14)" stroke="#F4ECD9" stroke-width="1.3"/>
-      <text x="161" y="46.5" font-size="10.5" font-weight="700" fill="#F4ECD9" text-anchor="middle" font-family="Noto Sans TC,sans-serif">L4 透明 PU 薄膜 ＋ 矽膠外緣</text>
-      <rect x="26" y="56" width="68" height="24" rx="4" fill="rgba(107,196,166,0.16)" stroke="#6BC4A6" stroke-width="1.3"/>
-      <text x="60" y="72" font-size="10.5" font-weight="700" fill="#6BC4A6" text-anchor="middle" font-family="Noto Sans TC,sans-serif">L3 泡棉環</text>
-      <rect x="99" y="56" width="124" height="24" rx="4" fill="rgba(15,27,45,0.6)" stroke="#F4ECD9" stroke-width="1.1" stroke-dasharray="4 3"/>
-      <text x="161" y="72" font-size="10.5" font-weight="700" fill="#F4ECD9" text-anchor="middle" font-family="Noto Sans TC,sans-serif">中央透明觀察窗</text>
-      <rect x="228" y="56" width="68" height="24" rx="4" fill="rgba(107,196,166,0.16)" stroke="#6BC4A6" stroke-width="1.3"/>
-      <text x="262" y="72" font-size="10.5" font-weight="700" fill="#6BC4A6" text-anchor="middle" font-family="Noto Sans TC,sans-serif">L3 泡棉環</text>
-      <rect x="26" y="87" width="142" height="22" rx="4" fill="rgba(232,130,116,0.16)" stroke="#E88274" stroke-width="1.3"/>
-      <text x="97" y="102" font-size="10" font-weight="700" fill="#E88274" text-anchor="middle" font-family="Noto Sans TC,sans-serif">L1 矽膠網＋抑菌微粒</text>
-      <rect x="174" y="85" width="84" height="24" rx="4" fill="rgba(224,178,98,0.20)" stroke="#E0B262" stroke-width="1.5"/>
-      <text x="216" y="101" font-size="10" font-weight="700" fill="#E0B262" text-anchor="middle" font-family="Noto Sans TC,sans-serif">L2 感測條開孔</text>
-      <rect x="264" y="87" width="32" height="22" rx="4" fill="rgba(232,130,116,0.16)" stroke="#E88274" stroke-width="1.3"/>
-      <text x="161" y="123" font-size="10" fill="#95A2B6" text-anchor="middle" font-family="Noto Sans TC,sans-serif">拋棄式敷料端（無晶片・無電池・全乾式）</text>
-      <path d="M258 97 L328 97 L336 86 L344 108 L352 86 L360 108 L368 86 L376 108 L384 97 L414 97" fill="none" stroke="#E0B262" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="360" y="76" font-size="10.5" font-weight="700" fill="#E0B262" text-anchor="middle" font-family="Noto Sans TC,sans-serif">柔性蛇形排線</text>
-      <rect x="418" y="42" width="166" height="76" rx="10" fill="rgba(224,178,98,0.12)" stroke="#E0B262" stroke-width="1.6"/>
-      <text x="501" y="68" font-size="12.5" font-weight="700" fill="#E0B262" text-anchor="middle" font-family="Noto Sans TC,sans-serif">腳踝外接 NFC 模組</text>
-      <text x="501" y="88" font-size="10.5" fill="#F4ECD9" text-anchor="middle" font-family="Noto Sans TC,sans-serif">晶片＋小電池＋參考 NTC</text>
-      <text x="501" y="106" font-size="10" fill="#6BC4A6" text-anchor="middle" font-family="Noto Sans TC,sans-serif">可重複使用・每 10 分鐘記錄</text>
-    </svg>
+          <div class="sol-legend">
+            <span><b class="ink-t">L4</b> 透明 PU 膜＋中央窗</span>
+            <span><b class="teal-t">L3</b> 白色泡棉吸收環</span>
+            <span><b class="gold-t">L2</b> 窗緣 1cm² 感測條開孔</span>
+            <span><b class="coral-t">外接</b> 蛇形排線 → 腳踝模組</span>
+          </div>
         </div>
         <div class="sol-pillars">
           <div class="pillar teal">
@@ -534,7 +523,7 @@
           </div>
         </div>
       </div>
-    <p class="prov"><span class="pk">Source.</span> 平面分區與外接模組架構設計：同步解決滲液管理、足底減壓、連續記錄與抗藥性問題。</p>
+    <p class="prov"><span class="pk">Source.</span> 平面分區與外接模組架構設計：同步解決滲液管理、足底減壓、連續記錄與抗藥性問題（下頁詳見工程剖面）。</p>
         </div>
       </div>
     </section>
@@ -692,20 +681,44 @@
       <div class="scen-split">
         <div class="scen-grid">
           <div class="scard gold">
-            <h4>01 · 門診追蹤</h4>
-            <p>返診時醫師掃描腳踝模組，秒讀過去數天每 10 分鐘 pH 與溫差完整曲線。</p>
+            <div>
+              <h4>01 · 門診追蹤</h4>
+              <p>返診時醫師掃描腳踝模組，秒讀過去數天每 10 分鐘 pH 與溫差完整曲線，取代單次門診主觀目視。</p>
+            </div>
+            <div class="smeta">
+              <span><b class="gold-t">操作</b>：醫師／護理師返診掃描</span>
+              <span><b class="teal-t">決策</b>：依連續趨勢調整清創與用藥</span>
+            </div>
           </div>
           <div class="scard teal">
-            <h4>02 · 住院照護</h4>
-            <p>護理師免拆紗布掃描腳踝即可讀出連續歷史，減少肉芽撕裂與換藥耗時。</p>
+            <div>
+              <h4>02 · 住院照護</h4>
+              <p>護理師透過透明觀察窗與腳踝掃描即可評估傷口，減少非必要拆開敷料造成的肉芽撕裂與負擔。</p>
+            </div>
+            <div class="smeta">
+              <span><b class="gold-t">操作</b>：護理師班別巡房掃描</span>
+              <span><b class="teal-t">決策</b>：異常趨勢即時通報主治團隊</span>
+            </div>
           </div>
           <div class="scard">
-            <h4>03 · 居家遠距</h4>
-            <p>病患或家屬每日固定掃描 1–2 次（限可拆式減壓鞋），App 同步趨勢給個管師。</p>
+            <div>
+              <h4>03 · 居家遠距</h4>
+              <p>病患或家屬每日固定掃描（限可拆式減壓鞋），App 同步歷史趨勢，補足兩次門診間的監測空窗。</p>
+            </div>
+            <div class="smeta">
+              <span><b class="gold-t">操作</b>：病患／家屬每日 1–2 次</span>
+              <span><b class="coral-t">回應</b>：紅黃燈同步個管師安排回診</span>
+            </div>
           </div>
           <div class="scard coral">
-            <h4>04 · 長照機構</h4>
-            <p>照服員定點掃描補齊住民歷史，紅／黃燈篩出異常個案通報護理師評估。</p>
+            <div>
+              <h4>04 · 長照機構</h4>
+              <p>照服員定點掃描補齊住民全天數據，由 App 紅／黃燈快速篩出高風險個案，優先安排專科轉診。</p>
+            </div>
+            <div class="smeta">
+              <span><b class="gold-t">操作</b>：照服員每日定點掃描</span>
+              <span><b class="coral-t">回應</b>：異常個案分流通報護理師</span>
+            </div>
           </div>
         </div>
         <div class="scen-photo">
