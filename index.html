@@ -190,13 +190,61 @@
   .re{font-size:20px;font-weight:700;color:var(--teal);text-align:center}
   .rrow.hi{background:var(--gold-soft);box-shadow:inset 4px 0 0 var(--gold)}
 
-  /* ===== Demo Buttons (S18) ===== */
-  .demo-links{display:flex;gap:20px;align-items:center;margin-top:6px}
-  .demo-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;
-    background:var(--gold);color:#0F1B2D;text-decoration:none;font-size:20px;font-weight:700;transition:.15s}
+  /* ===== Demo Buttons & Visual Split (S18) ===== */
+  .demo-split{display:grid;grid-template-columns:1.05fr 0.95fr;gap:34px;align-items:stretch}
+  .demo-left{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .demo-photo{background:var(--bg2);border:1px solid var(--gold-line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .demo-photo img{width:100%;height:368px;object-fit:cover;object-position:center;border-radius:10px;display:block}
+  .demo-right{display:flex;align-items:center}
+  .demo-links{display:flex;gap:16px;align-items:center}
+  .demo-btn{flex:1;justify-content:center;display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:10px;
+    background:var(--gold);color:#0F1B2D;text-decoration:none;font-size:19px;font-weight:700;transition:.15s}
   .demo-btn.teal{background:var(--teal);color:#0F1B2D}
   .demo-btn.outline{background:var(--bg2);color:var(--ink);border:1.5px solid var(--line2)}
   .demo-btn:hover{transform:translateY(-2px);opacity:.92}
+
+  /* ===== Drug Release 3D Split (S21) ===== */
+  .drug-split{display:grid;grid-template-columns:1.12fr 0.88fr;gap:32px;align-items:stretch}
+  .drug-left{background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .drug-head h3{font-size:22px;font-weight:700;color:var(--ink);margin:0 0 4px}
+  .drug-head p{font-size:16px;margin:0}
+  .drug-visual{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:var(--slide-bg)}
+  .drug-visual img{width:100%;height:282px;object-fit:cover;display:block}
+  .drug-badges{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:rgba(15,27,45,.88);border-top:1px solid var(--line)}
+  .dbadge{border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+  .dbadge.teal{background:var(--teal-soft);border:1px solid var(--teal-line)}
+  .dbadge.coral{background:var(--coral-soft);border:1px solid var(--coral-line)}
+  .dbadge b{font-size:17px}
+  .dbadge.teal b{color:var(--teal)} .dbadge.coral b{color:var(--coral)}
+  .dbadge span{font-size:15.5px;color:var(--ink)}
+  .drug-note{background:var(--slide-bg);border:1px solid var(--line);border-radius:9px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+  .drug-note b{font-size:16px}
+  .drug-note span{font-size:15px;color:var(--body-ink)}
+  .drug-right{background:var(--bg2);border:1px solid var(--gold-line);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .drug-right h3{font-size:21px;font-weight:700;margin:0}
+  .dcard{background:var(--slide-bg);border:1px solid var(--line2);border-left:5px solid var(--ink);border-radius:10px;padding:16px 20px}
+  .dcard.teal{border-left-color:var(--teal)} .dcard.gold{border-left-color:var(--gold)}
+  .dcard h4{font-size:19.5px;font-weight:600;color:var(--ink);margin:0 0 6px}
+  .dcard.teal h4{color:var(--teal)} .dcard.gold h4{color:var(--gold)}
+  .dcard p{font-size:17.5px;line-height:1.5;color:var(--body-ink);margin:0}
+
+  /* ===== Closing Split with Modular Kit Photo (S28) ===== */
+  .close-split{display:grid;grid-template-columns:1.12fr 0.88fr;gap:36px;align-items:stretch}
+  .close-left{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .close-sec-title{font-size:22px;font-weight:700;color:var(--gold);margin:0}
+  .lcard{background:var(--bg2);border:1px solid var(--line2);border-left:5px solid var(--gold);border-radius:12px;padding:18px 22px}
+  .lcard.coral{border-left-color:var(--coral)} .lcard.teal{border-left-color:var(--teal)}
+  .lcard h4{font-size:20px;font-weight:600;margin:0 0 6px;color:var(--gold)}
+  .lcard.coral h4{color:var(--coral)} .lcard.teal h4{color:var(--teal)}
+  .lcard p{font-size:17.5px;line-height:1.55;color:var(--body-ink);margin:0}
+  .close-right{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .kit-photo{background:var(--bg2);border:1px solid var(--gold-line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .kit-photo img{width:100%;height:262px;object-fit:cover;border-radius:10px;display:block}
+  .qa-box{background:var(--bg3);border:1.5px solid var(--gold-line);border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1}
+  .qa-k{font-size:15px;font-weight:700;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:4px}
+  .qa-box h3{font-family:var(--display);font-size:48px;font-weight:700;color:var(--ink);margin:0 0 4px;line-height:1.1}
+  .qa-box p{font-size:20px;margin:0}
+  .qa-meta{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:4px;font-size:17px;color:var(--ink)}
 
   /* ===== Reveal Animations ===== */
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -569,7 +617,24 @@
           <p class="qual reveal d1">點擊下方按鈕開啟線上互動原型展示</p>
         </div>
         <div class="mainviz reveal d2 pb1">
-          <svg viewBox="0 0 1620 416" xmlns="http://www.w3.org/2000/svg" overflow="visible" style="overflow:visible;width:100%;height:auto;display:block;flex:0 0 auto" font-family="'Plus Jakarta Sans','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><defs><marker id="m18m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#95A2B6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m18g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#E0B262" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m18t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#6BC4A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m18c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#E88274" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m18i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#F4ECD9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="0" y="10" width="850" height="118" rx="12" fill="#16263E" stroke="#375175" stroke-width="1.5"/><rect x="0" y="10" width="7" height="118" rx="3" fill="#E0B262"/><text x="30" y="52" font-size="25" fill="#E0B262" font-weight="700">DEMO 01 · 運作動畫</text><text x="30" y="86" font-size="19" fill="#F4ECD9">敷料貼合、pH 上升觸發抑菌與腳踝掃描流程</text><text x="30" y="114" font-size="16" fill="#95A2B6">互動動畫原型</text><rect x="0" y="146" width="850" height="118" rx="12" fill="#16263E" stroke="#375175" stroke-width="1.5"/><rect x="0" y="146" width="7" height="118" rx="3" fill="#6BC4A6"/><text x="30" y="188" font-size="25" fill="#6BC4A6" font-weight="700">DEMO 02 · App 監控介面</text><text x="30" y="222" font-size="19" fill="#F4ECD9">每 10 分鐘歷史 pH 曲線、雙 NTC 溫差與三級警示</text><text x="30" y="250" font-size="16" fill="#95A2B6">行動端監控介面原型</text><rect x="0" y="282" width="850" height="118" rx="12" fill="#16263E" stroke="#375175" stroke-width="1.5"/><rect x="0" y="282" width="7" height="118" rx="3" fill="#F4ECD9"/><text x="30" y="324" font-size="25" fill="#F4ECD9" font-weight="700">DEMO 03 · 3D 分層結構</text><text x="30" y="358" font-size="19" fill="#F4ECD9">互動拆解 L4→L1 平面分區與外接腳踝模組</text><text x="30" y="386" font-size="16" fill="#95A2B6">3D 結構拆解原型</text><rect x="892" y="10" width="728" height="392" rx="16" fill="#16263E" stroke="rgba(224,178,98,0.48)" stroke-width="1.6"/><text x="924" y="50" font-size="22" fill="#E0B262" font-weight="700">App 端趨勢判讀（每 10 分鐘記錄歷史）</text><line x1="924" y1="68" x2="1590" y2="68" stroke="#263B59" stroke-width="1.2"/><rect x="924" y="84" width="666" height="98" rx="8" fill="#0F1B2D" stroke="#263B59" stroke-width="1"/><line x1="948" y1="116" x2="1564" y2="116" stroke="#E88274" stroke-width="1.5" stroke-dasharray="6 4"/><text x="952" y="108" font-size="16" fill="#E88274" text-anchor="start" font-weight="700">趨勢異常警戒線（pH 趨勢 ＋ ΔT ≥ 2.2°C）</text><path d="M952 162 L1068 158 L1184 152 L1300 138 L1416 122 L1532 98" fill="none" stroke="#E0B262" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="952" cy="162" r="6.5" fill="#6BC4A6" stroke="#0F1B2D" stroke-width="1.5"/><circle cx="1184" cy="152" r="6.5" fill="#6BC4A6" stroke="#0F1B2D" stroke-width="1.5"/><circle cx="1300" cy="138" r="6.5" fill="#E0B262" stroke="#0F1B2D" stroke-width="1.5"/><circle cx="1416" cy="122" r="6.5" fill="#E0B262" stroke="#0F1B2D" stroke-width="1.5"/><circle cx="1532" cy="98" r="6.5" fill="#E88274" stroke="#0F1B2D" stroke-width="1.5"/><text x="952" y="178" font-size="15.5" fill="#95A2B6">Day 1 基線</text><text x="1560" y="178" font-size="15.5" fill="#E0B262" text-anchor="end" font-weight="700">掃描讀出完整歷史</text><rect x="924" y="198" width="666" height="52" rx="8" fill="rgba(107,196,166,0.13)" stroke="#6BC4A6" stroke-width="1.4"/><circle cx="952" cy="224" r="8" fill="#6BC4A6"/><text x="976" y="231" font-size="18" fill="#F4ECD9" font-weight="600">綠燈 · 穩定　|　pH 貼近個人基線且 ΔT 穩定（基線異常／缺值→標示待校正）</text><rect x="924" y="262" width="666" height="52" rx="8" fill="rgba(224,178,98,0.14)" stroke="#E0B262" stroke-width="1.4"/><circle cx="952" cy="288" r="8" fill="#E0B262"/><text x="976" y="295" font-size="18" fill="#F4ECD9" font-weight="600">黃燈 · 警戒　|　每日掃描發現 pH 上升或單項異常 → 縮短掃描間隔</text><rect x="924" y="326" width="666" height="52" rx="8" fill="rgba(232,130,116,0.14)" stroke="#E88274" stroke-width="1.4"/><circle cx="952" cy="352" r="8" fill="#E88274"/><text x="976" y="359" font-size="18" fill="#F4ECD9" font-weight="600">紅燈 · 警示　|　pH 趨勢異常 ＋ ΔT ≥ 2.2°C 候選值 → 通知儘速就醫</text></svg><div class="demo-links"><a class="demo-btn" href="https://claude.ai/artifact/3svaeLNEpNHWCng7GU1d72" target="_blank">▶ 原運作動畫 ↗</a><a class="demo-btn teal" href="https://claude.ai/artifact/PzDz1JjFfvzv6scnBqvVTQ" target="_blank">▶ 原 App 監控 ↗</a><a class="demo-btn outline" href="https://claude.ai/artifact/S1KFiQxPppLg1bjXYdhQu1#structure" target="_blank">▶ 原 3D 結構 ↗</a></div><p class="prov"><span class="pk">Source.</span> 線上互動展示包含運作動畫、App 監控介面與 3D 分層結構。</p>
+          
+      <div class="demo-split">
+        <div class="demo-left">
+          <div class="demo-photo">
+            <img src="assets/orig_media/sensadress_nfc_scan.jpeg" alt="手機貼近腳踝 NFC 模組掃描情境">
+            <span class="img-tag">居家可拆式減壓裝具情境：手機貼近腳踝模組 ≤ 5 cm 掃描同步</span>
+          </div>
+          <div class="demo-links">
+            <a class="demo-btn" href="https://claude.ai/artifact/3svaeLNEpNHWCng7GU1d72" target="_blank">▶ 原運作動畫 ↗</a>
+            <a class="demo-btn teal" href="https://claude.ai/artifact/PzDz1JjFfvzv6scnBqvVTQ" target="_blank">▶ 原 App 監控 ↗</a>
+            <a class="demo-btn outline" href="https://claude.ai/artifact/S1KFiQxPppLg1bjXYdhQu1#structure" target="_blank">▶ 原 3D 結構 ↗</a>
+          </div>
+        </div>
+        <div class="demo-right">
+          <svg viewBox="0 0 760 466" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block" font-family="'Plus Jakarta Sans','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><rect x="0" y="0" width="760" height="466" rx="16" fill="#16263E" stroke="rgba(224,178,98,0.48)" stroke-width="1.6"/><text x="30" y="44" font-size="23" fill="#E0B262" font-weight="700">App 端趨勢判讀（每 10 分鐘記錄歷史）</text><line x1="30" y1="64" x2="730" y2="64" stroke="#263B59" stroke-width="1.2"/><rect x="30" y="82" width="700" height="126" rx="10" fill="#0F1B2D" stroke="#263B59" stroke-width="1.2"/><line x1="54" y1="122" x2="706" y2="122" stroke="#E88274" stroke-width="1.5" stroke-dasharray="6 4"/><text x="58" y="112" font-size="16.5" fill="#E88274" text-anchor="start" font-weight="700">趨勢異常警戒線（pH 趨勢 ＋ ΔT ≥ 2.2°C 候選值）</text><path d="M58 182 L180 176 L302 168 L424 150 L546 130 L674 100" fill="none" stroke="#E0B262" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="58" cy="182" r="6.5" fill="#6BC4A6" stroke="#0F1B2D" stroke-width="1.5"/><circle cx="302" cy="168" r="6.5" fill="#6BC4A6" stroke="#0F1B2D" stroke-width="1.5"/><circle cx="424" cy="150" r="6.5" fill="#E0B262" stroke="#0F1B2D" stroke-width="1.5"/><circle cx="546" cy="130" r="6.5" fill="#E0B262" stroke="#0F1B2D" stroke-width="1.5"/><circle cx="674" cy="100" r="6.5" fill="#E88274" stroke="#0F1B2D" stroke-width="1.5"/><text x="58" y="198" font-size="15.5" fill="#95A2B6">Day 1 基線</text><text x="702" y="198" font-size="15.5" fill="#E0B262" text-anchor="end" font-weight="700">每日掃描同步歷史</text><rect x="30" y="228" width="700" height="60" rx="9" fill="rgba(107,196,166,0.13)" stroke="#6BC4A6" stroke-width="1.4"/><circle cx="58" cy="258" r="8" fill="#6BC4A6"/><text x="80" y="265" font-size="17.5" fill="#F4ECD9" font-weight="600">綠燈 · 穩定　|　pH 貼近個人基線且 ΔT 穩定（基線異常／缺值→標示待校正）</text><rect x="30" y="302" width="700" height="60" rx="9" fill="rgba(224,178,98,0.14)" stroke="#E0B262" stroke-width="1.4"/><circle cx="58" cy="332" r="8" fill="#E0B262"/><text x="80" y="339" font-size="17.5" fill="#F4ECD9" font-weight="600">黃燈 · 警戒　|　每日掃描發現 pH 上升或單項異常 → 縮短掃描間隔</text><rect x="30" y="376" width="700" height="60" rx="9" fill="rgba(232,130,116,0.14)" stroke="#E88274" stroke-width="1.4"/><circle cx="58" cy="406" r="8" fill="#E88274"/><text x="80" y="413" font-size="17.5" fill="#F4ECD9" font-weight="600">紅燈 · 警示　|　pH 趨勢異常 ＋ ΔT ≥ 2.2°C 候選值 → 通知儘速就醫</text></svg>
+        </div>
+      </div>
+    <p class="prov"><span class="pk">Source.</span> 線上互動展示包含運作動畫、App 監控介面與 3D 分層結構；左圖為足踝外接模組掃描情境示意。</p>
         </div>
       </div>
     </section>
@@ -611,7 +676,48 @@
           <p class="qual reveal d1">與體外測試標準嚴格對齊（pH 7.4 啟動、7.8 達 ≥ 85%），並誠實標註 App 端僅作釋放狀態推論</p>
         </div>
         <div class="mainviz reveal d2 pb1">
-          <svg viewBox="0 0 1620 492" xmlns="http://www.w3.org/2000/svg" overflow="visible" style="overflow:visible;width:100%;height:auto;display:block;flex:0 0 auto" font-family="'Plus Jakarta Sans','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><defs><marker id="m21m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#95A2B6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m21g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#E0B262" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m21t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#6BC4A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m21c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#E88274" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m21i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#F4ECD9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="0" y="8" width="840" height="472" rx="14" fill="#16263E" stroke="#375175" stroke-width="1.5"/><text x="30" y="48" font-size="22" fill="#F4ECD9" font-weight="700">Eudragit S100 包覆抗菌微粒（多孔矽膠網乾式塗佈）</text><text x="30" y="76" font-size="16" fill="#E0B262" font-weight="600">甲基丙烯酸–甲基丙烯酸甲酯共聚物 (1:2)，口服結腸標靶常用之成熟藥用高分子</text><rect x="30" y="94" width="354" height="276" rx="12" fill="rgba(107,196,166,0.13)" stroke="rgba(107,196,166,0.46)" stroke-width="1.5"/><text x="207" y="130" font-size="20" fill="#6BC4A6" text-anchor="middle" font-weight="700">正常癒合（pH 6.6–6.9）</text><circle cx="207" cy="224" r="62" fill="#0F1B2D" stroke="#6BC4A6" stroke-width="10"/><circle cx="189" cy="212" r="7" fill="#F4ECD9"/><circle cx="225" cy="212" r="7" fill="#F4ECD9"/><circle cx="207" cy="226" r="7" fill="#F4ECD9"/><circle cx="192" cy="242" r="7" fill="#F4ECD9"/><circle cx="223" cy="240" r="7" fill="#F4ECD9"/><text x="207" y="322" font-size="18.5" fill="#F4ECD9" text-anchor="middle" font-weight="700">–COOH 未解離 · 鎖藥 ≤ 5%</text><line x1="392" y1="228" x2="448" y2="228" stroke="#E88274" stroke-width="3" marker-end="url(#m21c)"/><text x="420" y="206" font-size="16.5" fill="#E88274" text-anchor="middle" font-weight="700">pH ≥ 7</text><rect x="456" y="94" width="354" height="276" rx="12" fill="rgba(232,130,116,0.14)" stroke="rgba(232,130,116,0.50)" stroke-width="1.5"/><text x="633" y="130" font-size="18" fill="#E88274" text-anchor="middle" font-weight="700">局部偏鹼（7.4 目標啟動 → 7.8 達標）</text><circle cx="633" cy="224" r="66" fill="none" stroke="#E88274" stroke-width="6" opacity="0.85"/><circle cx="577" cy="180" r="7" fill="#E88274"/><circle cx="689" cy="184" r="7" fill="#E88274"/><circle cx="565" cy="244" r="7" fill="#E88274"/><circle cx="697" cy="258" r="7" fill="#E88274"/><circle cx="641" cy="162" r="7" fill="#E88274"/><circle cx="617" cy="280" r="7" fill="#E88274"/><circle cx="635" cy="228" r="7" fill="#E88274"/><text x="633" y="322" font-size="18" fill="#E88274" text-anchor="middle" font-weight="700">–COOH 解離溶解 · pH 7.8 ≥ 85%</text><rect x="30" y="388" width="780" height="74" rx="9" fill="#0F1B2D" stroke="#263B59" stroke-width="1.2"/><text x="50" y="418" font-size="16" fill="#E0B262" font-weight="700">棄用 Chitosan（酸性才溶，方向相反）與 PLGA 水解產酸風險</text><text x="50" y="444" font-size="16" fill="#D4CFC3">系統邊界：App 無法直接測得實際釋藥量，僅依 pH 趨勢推論，實際釋放率須由體外實驗定量</text><rect x="874" y="8" width="746" height="472" rx="14" fill="#16263E" stroke="rgba(224,178,98,0.48)" stroke-width="1.5"/><text x="904" y="52" font-size="22" fill="#E0B262" font-weight="700">為什麼改用「銀／PHMB 消毒劑」取代 Ciprofloxacin？</text><rect x="904" y="86" width="686" height="108" rx="10" fill="#0F1B2D" stroke="#6BC4A6" stroke-width="1.5"/><text x="930" y="126" font-size="20.5" fill="#6BC4A6" font-weight="700">菌種涵蓋（解決 MRSA 盲點）</text><text x="930" y="164" font-size="17.5" fill="#F4ECD9">Cipro 對金黃色葡萄球菌（MRSA）偏弱；銀／PHMB 廣效涵蓋 Gram+/−</text><rect x="904" y="212" width="686" height="108" rx="10" fill="#0F1B2D" stroke="#E0B262" stroke-width="1.5"/><text x="930" y="252" font-size="20.5" fill="#E0B262" font-weight="700">低抗藥性代價（容許偏鹼誤觸發）</text><text x="930" y="290" font-size="17.5" fill="#F4ECD9">慢性傷口常偏鹼，pH 觸發偏敏感；改用消毒劑使誤觸發抗藥風險極低</text><rect x="904" y="338" width="686" height="108" rx="10" fill="#0F1B2D" stroke="#F4ECD9" stroke-width="1.5"/><text x="930" y="378" font-size="20.5" fill="#F4ECD9" font-weight="700">全乾式儲存（減少提前水解）</text><text x="930" y="416" font-size="17.5" fill="#F4ECD9">微粒乾塗於多孔矽膠網，不泡水凝膠；貨架期穩定性列為待驗證</text></svg><p class="prov"><span class="pk">Source.</span> Evonik Eudragit S100 (USP/NF Methacrylic Acid Copolymer Type B, pH ≥ 7.0 溶解)；WHO AWaRe 2023。</p>
+          
+      <div class="drug-split">
+        <div class="drug-left">
+          <div class="drug-head">
+            <h3>Eudragit S100 包覆抗菌微粒（多孔矽膠網乾式塗佈）</h3>
+            <p class="gold-t">甲基丙烯酸–甲基丙烯酸甲酯共聚物 (1:2)，口服結腸標靶常用之成熟藥用高分子</p>
+          </div>
+          <div class="drug-visual">
+            <img src="assets/orig_media/sensadress_eudragit_3d.jpeg" alt="Eudragit S100 微膠囊於多孔矽膠網之偏鹼釋放 3D 示意">
+            <div class="drug-badges">
+              <div class="dbadge teal">
+                <b>正常癒合（pH 6.6–6.9）</b>
+                <span>–COOH 未解離 · 鎖藥 ≤ 5%</span>
+              </div>
+              <div class="dbadge coral">
+                <b>局部偏鹼（7.4 目標啟動 → 7.8 達標）</b>
+                <span>–COOH 解離溶解 · pH 7.8 ≥ 85%</span>
+              </div>
+            </div>
+          </div>
+          <div class="drug-note">
+            <b class="gold-t">棄用 Chitosan（酸性才溶，方向相反）與 PLGA 水解產酸風險</b>
+            <span>系統邊界：App 無法直接測得實際釋藥量，僅依 pH 趨勢推論，實際釋放率須由體外實驗定量</span>
+          </div>
+        </div>
+        <div class="drug-right">
+          <h3 class="gold-t">為什麼改用「銀／PHMB 消毒劑」取代 Ciprofloxacin？</h3>
+          <div class="dcard teal">
+            <h4>菌種涵蓋（解決 MRSA 盲點）</h4>
+            <p>Cipro 對金黃色葡萄球菌（MRSA）偏弱；銀／PHMB 廣效涵蓋 Gram+/−</p>
+          </div>
+          <div class="dcard gold">
+            <h4>低抗藥性代價（容許偏鹼誤觸發）</h4>
+            <p>慢性傷口常偏鹼，pH 觸發偏敏感；改用消毒劑使誤觸發抗藥風險極低</p>
+          </div>
+          <div class="dcard">
+            <h4>全乾式儲存（減少提前水解）</h4>
+            <p>微粒乾塗於多孔矽膠網，不泡水凝膠；貨架期穩定性列為待驗證</p>
+          </div>
+        </div>
+      </div>
+    <p class="prov"><span class="pk">Source.</span> Evonik Eudragit S100 (USP/NF Methacrylic Acid Copolymer Type B, pH ≥ 7.0 溶解)；WHO AWaRe 2023。</p>
         </div>
       </div>
     </section>
@@ -761,7 +867,42 @@
           <p class="qual reveal d1">把未解問題轉化為下一階段原型測試項目，體現嚴謹的生醫工程思維</p>
         </div>
         <div class="mainviz reveal d2 pb1">
-          <svg viewBox="0 0 1620 478" xmlns="http://www.w3.org/2000/svg" overflow="visible" style="overflow:visible;width:100%;height:auto;display:block;flex:0 0 auto" font-family="'Plus Jakarta Sans','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><defs><marker id="m28m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#95A2B6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m28g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#E0B262" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m28t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#6BC4A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m28c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#E88274" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m28i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1.5L8.5 5L2 8.5" fill="none" stroke="#F4ECD9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><text x="0" y="28" font-size="24" fill="#E0B262" font-weight="700">報告必須老實面對的工程限制與未解問題</text><rect x="0" y="52" width="886" height="120" rx="12" fill="#16263E" stroke="#E88274" stroke-width="1.5"/><text x="28" y="92" font-size="21.5" fill="#E88274" font-weight="700">01 · 化學觸發仍是單一門檻，看不到趨勢</text><text x="28" y="128" font-size="17.5" fill="#F4ECD9">Eudragit S100 原廠於 pH ≥ 7 溶解（敷料目標 7.4 啟動）；App 端負責個人趨勢</text><text x="28" y="154" font-size="17.5" fill="#F4ECD9">與雙 NTC 追蹤，給藥端僅為待驗之體外抑菌設計（不取代全身抗生素）。</text><rect x="0" y="190" width="886" height="120" rx="12" fill="#16263E" stroke="#E0B262" stroke-width="1.5"/><text x="28" y="230" font-size="21.5" fill="#E0B262" font-weight="700">02 · 首版限可拆式裝具，排線穿戴須原型實測</text><text x="28" y="266" font-size="17.5" fill="#F4ECD9">特定足底潰瘍首選不可拆減壓裝具，限定可拆式將縮小首版適用族群；</text><text x="28" y="292" font-size="17.5" fill="#F4ECD9">排線防壓痕列為 Year 1 Q1–Q2 實測，密封全接觸石膏（TCC）走線列後續探索。</text><rect x="0" y="328" width="886" height="120" rx="12" fill="#16263E" stroke="#6BC4A6" stroke-width="1.5"/><text x="28" y="368" font-size="21.5" fill="#6BC4A6" font-weight="700">03 · 外接模組電池需可更換或可充電</text><text x="28" y="404" font-size="17.5" fill="#F4ECD9">腳踝模組雖可重複使用數月，仍須設計防水可充電介面或簡易更換電池結構，</text><text x="28" y="430" font-size="17.5" fill="#F4ECD9">並於後續探討高黏度滲出液、Gram+/− 菌種差異與 MMP-9 等多指標擴充。</text><rect x="926" y="52" width="694" height="396" rx="16" fill="#1D314F" stroke="rgba(224,178,98,0.48)" stroke-width="2"/><text x="968" y="118" font-size="18" fill="#E0B262" font-weight="700" letter-spacing="3">THANK YOU · Q&amp;A</text><text x="968" y="198" font-size="68" fill="#F4ECD9" font-weight="700" font-family="'Cormorant Garamond','Noto Serif TC',Georgia,serif">謝謝聆聽</text><text x="968" y="252" font-size="25" fill="#E0B262" font-weight="600">用務實工程設計解決糖尿病足照護盲區</text><line x1="968" y1="282" x2="1578" y2="282" stroke="#375175" stroke-width="1.3"/><text x="968" y="326" font-size="20.5" fill="#95A2B6" font-weight="600">第 1 組組員</text><text x="968" y="364" font-size="20.5" fill="#F4ECD9" font-weight="700">黃以謙 · 古岷富 · 張郁晨 · 黃祺祐 · 陳昱安 · 蔡心承</text><text x="968" y="402" font-size="20.5" fill="#E0B262" font-weight="600">115-1 生物醫學工程概論 · 2026 / 12 / 11</text></svg><p class="prov"><span class="pk">Source.</span> 本專題核心工程限制與後續驗證重點（化學單門檻、排線穿鞋實測、電池維護與多生物指標擴充）。</p>
+          
+      <div class="close-split">
+        <div class="close-left">
+          <p class="close-sec-title">報告必須老實面對的工程限制與未解問題</p>
+          <div class="lcard coral">
+            <h4>01 · 化學觸發仍是單一門檻，看不到趨勢</h4>
+            <p>Eudragit S100 原廠於 pH ≥ 7 溶解（敷料目標 7.4 啟動）；App 端負責個人趨勢與雙 NTC 追蹤，給藥端僅為待驗之體外抑菌設計（不取代全身抗生素）。</p>
+          </div>
+          <div class="lcard gold">
+            <h4>02 · 首版限可拆式裝具，排線穿戴須原型實測</h4>
+            <p>特定足底潰瘍首選不可拆減壓裝具，限定可拆式將縮小首版適用族群；排線防壓痕列為 Year 1 Q1–Q2 實測，密封全接觸石膏（TCC）走線列後續探索。</p>
+          </div>
+          <div class="lcard teal">
+            <h4>03 · 外接模組電池需可更換或可充電</h4>
+            <p>腳踝模組雖可重複使用數月，仍須設計防水可充電介面或簡易更換電池結構，並於後續探討高黏度滲出液、Gram+/− 菌種差異與 MMP-9 等多指標擴充。</p>
+          </div>
+        </div>
+        <div class="close-right">
+          <div class="kit-photo">
+            <img src="assets/orig_media/sensadress_kit_v2.jpeg" alt="SensaDress 模組化產品套組渲染圖">
+            <span class="img-tag">SensaDress 模組化套組：重複使用腳踝模組 ＋ 拋棄式透明窗乾燥貼片</span>
+          </div>
+          <div class="qa-box">
+            <div>
+              <span class="qa-k">THANK YOU · Q&amp;A</span>
+              <h3>謝謝聆聽</h3>
+              <p class="gold-t">用務實工程設計解決糖尿病足照護盲區</p>
+            </div>
+            <div class="qa-meta">
+              <span><b>第 1 組</b>：黃以謙 · 古岷富 · 張郁晨 · 黃祺祐 · 陳昱安 · 蔡心承</span>
+              <span class="gold-t">115-1 生物醫學工程概論 · 2026 / 12 / 11</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    <p class="prov"><span class="pk">Source.</span> 本專題核心工程限制與後續驗證重點（化學單門檻、排線穿鞋實測、電池維護與多生物指標擴充）。</p>
         </div>
       </div>
     </section>
