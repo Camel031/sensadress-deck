@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SensaDress 三合一精進版（運作動畫 · 手機 App · 3D 分層結構）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0F1B2D;
+      --content: #0B1524;
+      --card: #16263E;
+      --card-border: #263B59;
+      --border: #263B59;
+      --foreground: #F4ECD9;
+      --muted-foreground: #95A2B6;
+      --primary: #E0B262;
+      --primary-foreground: #0F1B2D;
+      --success: #6BC4A6;
+      --warning: #E0B262;
+      --error: #E88274;
+      --chart-1: #9DB4C4;
+    }
+    body { font-family: 'IBM Plex Sans','Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif; }
+  </style>
+  <style>
+    .tab-nums { font-variant-numeric: tabular-nums; }
+    @keyframes floatSoft { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+    @keyframes pulseWave { 0%{transform:scale(0.8);opacity:.85} 100%{transform:scale(1.55);opacity:0} }
+    .float-soft { animation: floatSoft 1.8s ease-in-out infinite; }
+    .pulse-wave { transform-box:fill-box; transform-origin:center; animation: pulseWave 1.6s ease-out infinite; }
+    /* Phone chassis styling (faithful to original Artifact #2) */
+    .phone-chassis {
+      width: 348px; max-width: 100%; height: 690px; border-radius: 48px;
+      padding: 10px; background: linear-gradient(145deg, #2d3842, #12181d);
+      box-shadow: 0 22px 54px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.15);
+      display: flex; flex-direction: column; position: relative;
+    }
+    .phone-screen {
+      flex: 1; border-radius: 38px; background: #0a0e11; color: #eef4f6;
+      overflow: hidden; display: flex; flex-direction: column; position: relative;
+      border: 1px solid #252f37;
+    }
+    .p-card { background: #141a1f; border: 1px solid #252f37; border-radius: 14px; }
+    .p-card2 { background: #1b232a; border: 1px solid #2a3540; border-radius: 12px; }
+    .p-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .p-scroll::-webkit-scrollbar { width: 4px; }
+    .p-scroll::-webkit-scrollbar-thumb { background: #252f37; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 space-y-4 min-w-0">
+
+    <!-- Unified 3-in-1 Header & Tabs -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex items-center gap-3 mb-1"><a href="./index.html" class="text-xs font-bold text-[var(--primary)] hover:underline">← 返回簡報</a><span class="text-xs text-[var(--muted-foreground)]">|</span><p class="text-xs font-bold tracking-widest uppercase text-[var(--primary)]">SensaDress 智慧敷料 · 3-in-1 精進整合版</p></div>
+        <h1 class="text-lg sm:text-2xl font-bold text-[var(--foreground)]">運作機制動畫 · 配套手機 App · 3D 等角結構</h1>
+      </div>
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0" role="tablist">
+        <button data-main="anim" class="mbtn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">1. 感染運作動畫</button>
+        <button data-main="phone" class="mbtn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">2. 配套手機 App</button>
+        <button data-main="struct" class="mbtn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">3. 3D 分層結構</button>
+      </nav>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- TAB 1: 感染時發生什麼事（保留並精進原 Artifact #3 Tab 2 四步驟機制） -->
+    <!-- ================================================================== -->
+    <section id="main-anim" class="space-y-3 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left Animated Cross-Section SVG -->
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="a-stage-pill" class="px-3 py-1 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--background)]">1 · 正常癒合</span>
+            <span class="text-xs text-[var(--muted-foreground)]">新架構剖面：L4→L1 平面分區＋腳踝模組</span>
+          </div>
+          <div class="w-full overflow-x-auto rounded-lg bg-[var(--background)] border border-[var(--border)] p-2">
+            <svg viewBox="0 0 820 350" class="w-full min-w-[520px] h-auto block">
+              <!-- L4 Transparent PU Film -->
+              <rect x="24" y="20" width="520" height="22" rx="11" fill="var(--chart-1)" fill-opacity="0.16" stroke="var(--foreground)" stroke-width="1.5"/>
+              <text x="284" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">L4 透明 PU 透濕防水膜（取代 PDMS）</text>
+
+              <!-- L3 Foam Ring + Central Window -->
+              <rect x="38" y="50" width="108" height="50" rx="6" fill="var(--success)" fill-opacity="0.18" stroke="var(--success)" stroke-width="1.5"/>
+              <text x="92" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">L3 泡棉環</text>
+              <rect x="422" y="50" width="108" height="50" rx="6" fill="var(--success)" fill-opacity="0.18" stroke="var(--success)" stroke-width="1.5"/>
+              <text x="476" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">L3 泡棉環</text>
+              <rect x="154" y="50" width="260" height="50" rx="6" fill="none" stroke="var(--muted-foreground)" stroke-dasharray="5 4"/>
+              <text x="284" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">中央透明觀察窗（免拆可視）</text>
+
+              <!-- L2 Sensing Strip facing DOWN -->
+              <rect x="310" y="108" width="136" height="36" rx="6" fill="var(--warning)" fill-opacity="0.22" stroke="var(--warning)" stroke-width="1.8"/>
+              <text x="378" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">L2 感測條 (PANI+NTC)</text>
+              <line x1="340" y1="144" x2="340" y2="194" stroke="var(--warning)" stroke-width="3"/>
+              <line x1="378" y1="144" x2="378" y2="194" stroke="var(--warning)" stroke-width="3"/>
+              <line x1="416" y1="144" x2="416" y2="194" stroke="var(--warning)" stroke-width="3"/>
+
+              <!-- L1 Silicone Mesh + 4 Eudragit S100 Silver/PHMB Micro-particles + Open Hole under L2 -->
+              <rect x="38" y="156" width="262" height="34" rx="6" fill="var(--error)" fill-opacity="0.12" stroke="var(--error)" stroke-width="1.4"/>
+              <rect x="310" y="156" width="136" height="34" rx="5" fill="none" stroke="var(--warning)" stroke-dasharray="4 3"/>
+              <text x="378" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">開孔不塗藥</text>
+              <rect x="454" y="156" width="76" height="34" rx="6" fill="var(--error)" fill-opacity="0.12" stroke="var(--error)" stroke-width="1.4"/>
+
+              <!-- 4 Eudragit S100 core-shell micro-particles -->
+              <g id="np-shells">
+                <circle cx="80" cy="173" r="11" fill="var(--background)" stroke="var(--success)" stroke-width="2.5"/>
+                <circle cx="80" cy="173" r="4.5" fill="var(--primary)"/>
+                <circle cx="144" cy="173" r="11" fill="var(--background)" stroke="var(--success)" stroke-width="2.5"/>
+                <circle cx="144" cy="173" r="4.5" fill="var(--primary)"/>
+                <circle cx="208" cy="173" r="11" fill="var(--background)" stroke="var(--success)" stroke-width="2.5"/>
+                <circle cx="208" cy="173" r="4.5" fill="var(--primary)"/>
+                <circle cx="266" cy="173" r="11" fill="var(--background)" stroke="var(--success)" stroke-width="2.5"/>
+                <circle cx="266" cy="173" r="4.5" fill="var(--primary)"/>
+              </g>
+
+              <!-- Exudate Pocket & Wound Bed -->
+              <rect id="a-exudate" x="24" y="200" width="520" height="126" rx="14" fill="var(--success)" fill-opacity="0.12" stroke="var(--success)" stroke-width="1.6"/>
+              <text x="42" y="224" font-size="12" font-weight="700" fill="var(--muted-foreground)">傷口滲出液與皮膚床（電極直觸真實滲液）</text>
+
+              <!-- Bacteria rods (dynamically controlled by step) -->
+              <g id="a-bacteria"></g>
+              <!-- Released Silver/PHMB disinfectant dots -->
+              <g id="a-drug-dots"></g>
+
+              <!-- Serpentine Ribbon to External Ankle Module -->
+              <path d="M446 126 L562 126 L574 112 L586 140 L598 112 L610 140 L622 126 L646 126" fill="none" stroke="var(--warning)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="598" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">蛇形排線</text>
+
+              <!-- External Reusable Ankle Module -->
+              <rect x="652" y="34" width="148" height="292" rx="14" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="726" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">腳踝重複模組</text>
+              <text x="726" y="84" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">NXP NHS31xx</text>
+              <rect x="668" y="102" width="116" height="44" rx="8" fill="var(--background)" stroke="var(--border)"/>
+              <text x="726" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">小電池記錄器</text>
+              <text x="726" y="138" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">每 10 分鐘存檔</text>
+              <rect x="668" y="158" width="116" height="40" rx="8" fill="var(--background)" stroke="var(--border)"/>
+              <text x="726" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">參考 NTC #2</text>
+
+              <g id="a-nfc-pulse" style="display:none">
+                <circle cx="726" cy="260" r="24" fill="none" stroke="var(--primary)" stroke-width="2.4" class="pulse-wave"/>
+              </g>
+              <rect x="672" y="236" width="108" height="48" rx="8" fill="var(--primary)" fill-opacity="0.16" stroke="var(--primary)"/>
+              <text id="a-nfc-txt" x="726" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">10min 記錄</text>
+            </svg>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">圖中微粒與菌落數量刻意縮減以利示意機制；外殼採 Eudragit S100 包覆銀／PHMB 消毒劑（棄用 Chitosan 與 Ciprofloxacin）。</p>
+        </div>
+
+        <!-- Right Controls & Live Readouts (faithful to Artifact #3 Tab 2) -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 text-center">
+              <p class="text-xs text-[var(--muted-foreground)]">滲液 pH</p>
+              <p id="a-ph" class="text-lg font-bold tab-nums mt-0.5">6.8</p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 text-center">
+              <p class="text-xs text-[var(--muted-foreground)]">雙 NTC ΔT</p>
+              <p id="a-dt" class="text-lg font-bold tab-nums mt-0.5">+0.0°C</p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 text-center">
+              <p class="text-xs text-[var(--muted-foreground)]">抑菌釋放*</p>
+              <p id="a-rel" class="text-lg font-bold tab-nums mt-0.5">≤5%</p>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+            <div class="grid grid-cols-4 gap-1.5">
+              <button data-astep="0" class="astep-btn py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">1 正常</button>
+              <button data-astep="1" class="astep-btn py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">2 感染</button>
+              <button data-astep="2" class="astep-btn py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">3 釋放</button>
+              <button data-astep="3" class="astep-btn py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">4 恢復</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="a-prev" class="flex-1 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)]">上一步</button>
+              <button id="a-play" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">⏸ 自動播放</button>
+              <button id="a-next" class="flex-1 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)]">下一步</button>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <p id="a-desc-title" class="text-sm font-bold text-[var(--foreground)]"></p>
+              <p id="a-desc-body" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">*App 端僅依 pH 推論是否進入釋放態，實際釋放量須於體外實驗室定量。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 2: 配套手機 App（完整保留並精進原 Artifact #2 的 iPhone 擬真介面） -->
+    <!-- ================================================================== -->
+    <section id="main-phone" class="hidden space-y-4 min-w-0">
+      <div class="flex flex-col items-center gap-3">
+        <!-- iPhone Chassis -->
+        <div class="phone-chassis">
+          <div class="phone-screen">
+            <!-- Status Bar + Dynamic Island -->
+            <div class="flex items-center justify-between px-5 pt-2.5 pb-1.5 text-xs font-semibold text-[#eef4f6]">
+              <span class="tab-nums">07:15</span>
+              <div class="w-24 h-5 rounded-full bg-black border border-[#252f37]"></div>
+              <span class="text-[11px] text-[#8996a0]">5G · 92%</span>
+            </div>
+
+            <!-- Simulated Push Banner (appears on infection) -->
+            <div id="p-push" class="hidden mx-3 mb-1 p-2.5 rounded-xl bg-[#2a1719] border border-[#ff5e5e] text-xs cursor-pointer" onclick="openPhoneApp('sensa')">
+              <p class="font-bold text-[#ff5e5e]">⚠ 疑似傷口感染警示</p>
+              <p id="p-push-txt" class="text-[#eef4f6] mt-0.5">pH 7.80 · 雙 NTC ΔT +2.6°C，請檢查傷口並儘速就醫。</p>
+            </div>
+
+            <!-- SCREEN 0: HOME SCREEN -->
+            <div id="ps-home" class="p-scroll px-4 py-3 space-y-4">
+              <div class="text-center pt-1">
+                <p class="text-4xl font-bold tracking-tight tab-nums text-[#eef4f6]">07:15</p>
+                <p class="text-xs text-[#8996a0] mt-0.5">12月11日 星期五 · 期末報告</p>
+              </div>
+              <!-- Status Widget -->
+              <button onclick="openPhoneApp('sensa')" class="w-full text-left p-card p-3.5 space-y-1.5 hover:border-[#4fc3c8] transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#4fc3c8]">SensaDress · 腳踝模組</span>
+                  <span id="w-dot" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#14332a] text-[#3ad6a4]">狀態正常</span>
+                </div>
+                <p id="w-main" class="text-base font-bold text-[#eef4f6] tab-nums">pH 6.80 · ΔT +0.0°C</p>
+                <p class="text-xs text-[#8996a0]">每 10 分鐘自動記錄 · 點擊開啟即時監控</p>
+              </button>
+              <!-- 5 Functional App Icons -->
+              <div class="grid grid-cols-3 gap-3 pt-1">
+                <button onclick="openPhoneApp('sensa')" class="flex flex-col items-center gap-1.5 relative">
+                  <div class="w-14 h-14 rounded-2xl bg-[#0d7a7f] flex items-center justify-center text-xl font-bold text-white shadow">SD</div>
+                  <span id="app-badge" class="hidden absolute -top-1 right-2 w-5 h-5 rounded-full bg-[#ff5e5e] text-[11px] font-bold text-white flex items-center justify-center">!</span>
+                  <span class="text-xs text-[#eef4f6]">SensaDress</span>
+                </button>
+                <button onclick="openPhoneApp('trend')" class="flex flex-col items-center gap-1.5">
+                  <div class="w-14 h-14 rounded-2xl bg-[#1b232a] border border-[#2d3b46] flex items-center justify-center text-lg text-[#4cc9e8]">📈</div>
+                  <span class="text-xs text-[#eef4f6]">趨勢</span>
+                </button>
+                <button onclick="openPhoneApp('log')" class="flex flex-col items-center gap-1.5">
+                  <div class="w-14 h-14 rounded-2xl bg-[#1b232a] border border-[#2d3b46] flex items-center justify-center text-lg text-[#b79cff]">🧪</div>
+                  <span class="text-xs text-[#eef4f6]">抑菌紀錄</span>
+                </button>
+                <button onclick="openPhoneApp('doc')" class="flex flex-col items-center gap-1.5">
+                  <div class="w-14 h-14 rounded-2xl bg-[#1b232a] border border-[#2d3b46] flex items-center justify-center text-lg text-[#3ad6a4]">🩺</div>
+                  <span class="text-xs text-[#eef4f6]">醫師連線</span>
+                </button>
+                <button onclick="openPhoneApp('set')" class="flex flex-col items-center gap-1.5">
+                  <div class="w-14 h-14 rounded-2xl bg-[#1b232a] border border-[#2d3b46] flex items-center justify-center text-lg text-[#f6bd4b]">⚙</div>
+                  <span class="text-xs text-[#eef4f6]">設定</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SCREEN 1: SENSADRESS LIVE MONITOR (3 Concentric Rings + Cards) -->
+            <div id="ps-sensa" class="hidden p-scroll px-3.5 py-2 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <button onclick="openPhoneApp('home')" class="text-xs font-bold text-[#4fc3c8]">← 主畫面</button>
+                <span class="text-sm font-bold">SensaDress</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] bg-[#14332a] text-[#3ad6a4]">● 腳踝 NFC</span>
+              </div>
+
+              <!-- Alert Banner -->
+              <div id="p-alert" class="hidden p-2.5 rounded-xl bg-[#2a1719] border border-[#ff5e5e] text-xs">
+                <p class="font-bold text-[#ff5e5e]">⚠ 推論已啟動局部消毒緩衝</p>
+                <p id="p-alert-txt" class="text-[#eef4f6] mt-0.5">Eudragit 外殼已溶解，推論釋放銀／PHMB 抑菌，請儘速就醫。</p>
+              </div>
+
+              <!-- 3 Concentric Circular SVG Rings -->
+              <div class="p-card p-3 flex flex-col items-center">
+                <svg viewBox="0 0 180 180" class="w-40 h-40">
+                  <circle cx="90" cy="90" r="76" fill="none" stroke="#1f2a33" stroke-width="10"/>
+                  <circle id="ring-ph" cx="90" cy="90" r="76" fill="none" stroke="#3ad6a4" stroke-width="10" stroke-linecap="round" stroke-dasharray="180 478" transform="rotate(-90 90 90)"/>
+                  <circle cx="90" cy="90" r="60" fill="none" stroke="#1f2a33" stroke-width="10"/>
+                  <circle id="ring-dt" cx="90" cy="90" r="60" fill="none" stroke="#4cc9e8" stroke-width="10" stroke-linecap="round" stroke-dasharray="60 377" transform="rotate(-90 90 90)"/>
+                  <circle cx="90" cy="90" r="44" fill="none" stroke="#1f2a33" stroke-width="10"/>
+                  <circle id="ring-rel" cx="90" cy="90" r="44" fill="none" stroke="#b79cff" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 276" transform="rotate(-90 90 90)"/>
+                  <text id="ring-t1" x="90" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#eef4f6">正常</text>
+                  <text id="ring-t2" x="90" y="104" text-anchor="middle" font-size="11" fill="#8996a0">10min 記錄中</text>
+                </svg>
+                <div class="grid grid-cols-4 gap-1 w-full text-center text-[11px] mt-1">
+                  <span id="st-0" class="py-1 rounded bg-[#14332a] text-[#3ad6a4] font-bold">監測</span>
+                  <span id="st-1" class="py-1 rounded bg-[#1b232a] text-[#8996a0]">偵測</span>
+                  <span id="st-2" class="py-1 rounded bg-[#1b232a] text-[#8996a0]">抑菌</span>
+                  <span id="st-3" class="py-1 rounded bg-[#1b232a] text-[#8996a0]">恢復</span>
+                </div>
+              </div>
+
+              <!-- Metric Cards -->
+              <div class="p-card p-3 space-y-1">
+                <div class="flex justify-between text-xs"><span class="text-[#8996a0]">傷口滲液 pH（PANI 朝下）</span><span id="mc-ph-st" class="font-bold text-[#3ad6a4]">正常</span></div>
+                <p id="mc-ph" class="text-xl font-bold tab-nums">6.80</p>
+                <p class="text-[11px] text-[#8996a0]">趨勢比對個人基線 · 警戒閾值 7.4</p>
+              </div>
+              <div class="p-card p-3 space-y-1">
+                <div class="flex justify-between text-xs"><span class="text-[#8996a0]">雙 NTC 差分溫差 ΔT</span><span id="mc-dt-st" class="font-bold text-[#4cc9e8]">正常</span></div>
+                <p id="mc-dt" class="text-xl font-bold tab-nums">+0.0 °C</p>
+                <p id="mc-dt-sub" class="text-[11px] text-[#8996a0]">傷口 30.2°C − 腳背參考 30.2°C（門檻 +2.2°C）</p>
+              </div>
+              <div class="p-card p-3 space-y-1">
+                <div class="flex justify-between text-xs"><span class="text-[#8996a0]">Eudragit 消毒釋放（推論*）</span><span id="mc-rel-st" class="font-bold text-[#b79cff]">待命</span></div>
+                <p id="mc-rel" class="text-base font-bold tab-nums">≤ 5%（鎖藥態）</p>
+                <p class="text-[11px] text-[#8996a0]">銀／PHMB 乾式微粒 · 非電子閉環，App 僅推論</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-card2 p-2.5"><span class="text-[#8996a0] block">血糖 CGM</span><b id="mc-cgm" class="text-sm tab-nums">112 mg/dL</b></div>
+                <div class="p-card2 p-2.5"><span class="text-[#8996a0] block">敷料狀態</span><b class="text-sm text-[#3ad6a4]">泡棉吸收正常</b></div>
+              </div>
+              <div class="p-card2 p-2.5 text-[11px] text-[#8996a0]">
+                腳踝模組（NXP NHS31xx＋小電池）每 10 分鐘自動存檔，手機貼近腳踝 ≤ 5 cm 讀取歷史。
+              </div>
+            </div>
+
+            <!-- SCREEN 2: TREND CHARTS -->
+            <div id="ps-trend" class="hidden p-scroll px-3.5 py-2 space-y-3">
+              <div class="flex items-center justify-between">
+                <button onclick="openPhoneApp('home')" class="text-xs font-bold text-[#4fc3c8]">← 主畫面</button>
+                <span class="text-sm font-bold">72h 歷史趨勢（每 10 分鐘）</span>
+                <span class="text-[11px] text-[#8996a0]">雙指標</span>
+              </div>
+              <div class="p-card p-3 space-y-1.5">
+                <p class="text-xs font-bold text-[#3ad6a4]">pH 連續趨勢（閾值 7.4）</p>
+                <svg id="pt-ph-svg" viewBox="0 0 280 90" class="w-full h-auto"></svg>
+              </div>
+              <div class="p-card p-3 space-y-1.5">
+                <p class="text-xs font-bold text-[#4cc9e8]">雙 NTC 溫差 ΔT（閾值 +2.2°C）</p>
+                <svg id="pt-dt-svg" viewBox="0 0 280 90" class="w-full h-auto"></svg>
+              </div>
+              <p class="text-xs text-[#8996a0] px-1">雙指標判定：避免慢性傷口本身偏鹼誤報，須結合個人基線上升斜率與 ΔT ≥ +2.2°C。</p>
+            </div>
+
+            <!-- SCREEN 3: ANTIMICROBIAL LOG -->
+            <div id="ps-log" class="hidden p-scroll px-3.5 py-2 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <button onclick="openPhoneApp('home')" class="text-xs font-bold text-[#4fc3c8]">← 主畫面</button>
+                <span class="text-sm font-bold">抑菌與換藥紀錄</span>
+                <span></span>
+              </div>
+              <div class="p-card p-3 space-y-1">
+                <p class="text-xs font-bold text-[#b79cff]">L1 乾式消毒微粒（非抗生素）</p>
+                <p class="text-sm font-bold">Eudragit S100 包覆銀／PHMB</p>
+                <p class="text-xs text-[#8996a0]">涵蓋金黃色葡萄球菌（MRSA），避開 Ciprofloxacin 抗藥性風險；全乾式儲存無水解漏藥。</p>
+              </div>
+              <div id="p-log-list" class="space-y-2 text-xs">
+                <div class="p-card2 p-2.5"><b>昨天 20:10</b> · 腳踝 NFC 同步 144 筆：pH 6.8，ΔT +0.1°C（穩定）</div>
+                <div class="p-card2 p-2.5"><b>昨天 08:00</b> · 更換拋棄式敷料與 L2 感測條；腳踝模組酒精擦拭完成</div>
+              </div>
+            </div>
+
+            <!-- SCREEN 4: DOCTOR CHAT -->
+            <div id="ps-doc" class="hidden p-scroll px-3.5 py-2 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <button onclick="openPhoneApp('home')" class="text-xs font-bold text-[#4fc3c8]">← 主畫面</button>
+                <span class="text-sm font-bold">傷口門診 · 陳醫師</span>
+                <span class="text-[11px] text-[#3ad6a4]">● 線上</span>
+              </div>
+              <div id="doc-chat" class="flex-1 space-y-2 text-xs">
+                <div class="p-card2 p-2.5 max-w-[88%]">您好，我是傷口門診陳醫師。腳踝模組同步完 10 分鐘歷史數據後，可直接一鍵傳給我評估。</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="sendDocMsg('data')" class="py-2 rounded-lg text-xs font-bold bg-[#0d7a7f] text-white">傳送目前數據</button>
+                <button onclick="sendDocMsg('ask')" class="py-2 rounded-lg text-xs font-bold bg-[#1b232a] border border-[#2d3b46] text-[#eef4f6]">詢問處置</button>
+              </div>
+            </div>
+
+            <!-- SCREEN 5: SETTINGS -->
+            <div id="ps-set" class="hidden p-scroll px-3.5 py-2 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between">
+                <button onclick="openPhoneApp('home')" class="text-xs font-bold text-[#4fc3c8]">← 主畫面</button>
+                <span class="text-sm font-bold">系統設定</span>
+                <span></span>
+              </div>
+              <div class="p-card p-3 flex items-center justify-between"><span>感染趨勢推播提醒</span><input type="checkbox" checked class="accent-[#4fc3c8]"/></div>
+              <div class="p-card p-3 flex items-center justify-between"><div><span class="block">抑菌釋放推論通知</span><span class="text-[11px] text-[#8996a0]">化學外殼自主觸發，非電子開關</span></div><input type="checkbox" checked class="accent-[#4fc3c8]"/></div>
+              <div class="p-card p-3 flex items-center justify-between"><span>允許門診醫師查閱歷史</span><input type="checkbox" checked class="accent-[#4fc3c8]"/></div>
+              <div class="p-card2 p-3 space-y-1">
+                <div class="flex justify-between"><span>pH 警戒閾值</span><b>≥ 7.4（趨勢優先）</b></div>
+                <div class="flex justify-between"><span>雙 NTC 溫差門檻</span><b>≥ +2.2 °C</b></div>
+                <div class="flex justify-between"><span>記錄間隔</span><b>每 10 分鐘（腳踝電池）</b></div>
+              </div>
+            </div>
+
+            <!-- Homebar -->
+            <div class="py-2 flex justify-center bg-[#0a0e11] border-t border-[#1b232a]">
+              <button onclick="openPhoneApp('home')" class="w-28 h-1.5 rounded-full bg-[#4a5966] hover:bg-[#eef4f6]" aria-label="回主畫面"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- External Demo Controls (faithful to original Artifact #2!) -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="btn-sim-inf" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">▶ 模擬傷口感染（自動演進）</button>
+          <button id="btn-sim-rst" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">↺ 重置正常</button>
+        </div>
+        <p id="sim-cap" class="text-xs text-[var(--muted-foreground)] text-center">目前為正常狀態：pH 6.80，雙 NTC 溫差 +0.0°C（點「模擬傷口感染」看完整感測→推論抑菌→恢復循環）。</p>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 3: 3D 等角分層結構（完整保留並精進原 Artifact #3 Tab 1 拖曳＋展開） -->
+    <!-- ================================================================== -->
+    <section id="main-struct" class="hidden space-y-3 min-w-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left Isometric 3D Interactive SVG -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-1 rounded-full font-bold bg-[var(--background)] border border-[var(--border)]">3D 等角分層結構</span>
+            <span class="text-[var(--muted-foreground)]">← 左右拖曳旋轉視角 →</span>
+          </div>
+          <div id="iso-drag" class="w-full rounded-lg bg-[var(--background)] border border-[var(--border)] p-2 cursor-grab active:cursor-grabbing select-none touch-none">
+            <svg id="iso-svg" viewBox="0 0 640 430" class="w-full h-auto block"></svg>
+          </div>
+        </div>
+
+        <!-- Right Explode Slider + Presets + 5 Clickable Layers -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+            <div class="flex justify-between text-xs font-bold">
+              <span>組合</span><span>分層展開</span><span>材質細節</span>
+            </div>
+            <input id="iso-slider" type="range" min="0" max="100" value="65" class="w-full accent-[var(--primary)]"/>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setIsoPreset(0)" class="py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)]">組合</button>
+              <button onclick="setIsoPreset(65)" class="py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)]">分層展開</button>
+              <button onclick="setIsoPreset(100)" class="py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)]">材質細節</button>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+            <div class="grid grid-cols-1 gap-1.5" id="iso-btns">
+              <button onclick="pickIso('l4')" data-ik="l4" class="ibtn p-2 rounded-lg text-left text-xs font-bold border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">L4 透明 PU 薄膜 · 防水擋菌且透濕</button>
+              <button onclick="pickIso('l3')" data-ik="l3" class="ibtn p-2 rounded-lg text-left text-xs font-bold border border-[var(--border)] bg-[var(--background)]">L3 泡棉／親水纖維環 · 中央挖透明觀察窗</button>
+              <button onclick="pickIso('l2')" data-ik="l2" class="ibtn p-2 rounded-lg text-left text-xs font-bold border border-[var(--border)] bg-[var(--background)]">L2 1cm² PET 感測條 · PANI＋Ag/AgCl＋NTC 朝下</button>
+              <button onclick="pickIso('l1')" data-ik="l1" class="ibtn p-2 rounded-lg text-left text-xs font-bold border border-[var(--border)] bg-[var(--background)]">L1 多孔矽膠網 · Eudragit 銀/PHMB（感測下方開孔）</button>
+              <button onclick="pickIso('ext')" data-ik="ext" class="ibtn p-2 rounded-lg text-left text-xs font-bold border border-[var(--border)] bg-[var(--background)]">外接腳踝模組 · NFC＋小電池＋參考 NTC #2（重複用）</button>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <p id="iso-d-title" class="text-sm font-bold text-[var(--foreground)]"></p>
+              <p id="iso-d-body" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ===== MAIN 3-IN-1 TABS =====
+    document.querySelectorAll('.mbtn').forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.main;
+        ['anim', 'phone', 'struct'].forEach(id => document.getElementById('main-' + id).classList.toggle('hidden', id !== k));
+        document.querySelectorAll('.mbtn').forEach(b => {
+          const on = b.dataset.main === k;
+          b.className = 'mbtn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border border-[var(--border)] ' +
+            (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] text-[var(--foreground)]');
+        });
+        if (k === 'struct') drawIso();
+      };
+    });
+
+    // ===== TAB 1: 4-STEP INFECTION ANIMATION =====
+    const ASTEPS = [
+      { pill: '1 · 正常癒合', ph: '6.8', dt: '+0.0°C', rel: '≤5%', col: 'var(--success)', nfc: '10min 記錄', pulse: false, opened: false, bact: 2, drugs: 0,
+        t: '正常癒合期：外殼緊密鎖藥、每 10 分鐘自動存檔',
+        d: 'L2 感測條電極朝下直觸滲出液；Eudragit S100 羧基未解離（洩漏 ≤ 5%），腳踝模組定時記錄個人基線。' },
+      { pill: '2 · 早期感染', ph: '7.6', dt: '+2.6°C', rel: '~50%', col: 'var(--error)', nfc: '異常記錄!', pulse: true, opened: false, bact: 9, drugs: 0,
+        t: '細菌增生偏鹼：雙指標異常觸發腳踝 NFC 警示',
+        d: '傷口菌落增生使滲出液偏鹼（pH 7.6），雙 NTC 差分溫差達 +2.6°C（≥ 2.2°C），抵銷鞋內環境溫度並於 App 亮紅燈。' },
+      { pill: '3 · 鹼性抑菌', ph: '7.8', dt: '+2.4°C', rel: '≥85%', col: 'var(--error)', nfc: '推論釋放態', pulse: true, opened: true, bact: 6, drugs: 12,
+        t: 'Eudragit S100 解離溶解：釋放銀／PHMB 消毒劑',
+        d: '偏鹼環境打開外殼釋放非抗生素廣效消毒劑（涵蓋 MRSA）；L1 感測條正下方開孔不塗藥，確保 pH 讀值不受干擾。' },
+      { pill: '4 · 抑菌緩衝／待就醫', ph: '7.0', dt: '+0.6°C', rel: '已釋放', col: 'var(--primary)', nfc: '同步醫師 ✓', pulse: true, opened: true, bact: 2, drugs: 4,
+        t: '局部抑菌爭取就醫時間，同步 72h 歷史給醫師',
+        d: '菌落受控後微環境回穩，手機掃描腳踝模組（≤ 5 cm）匯出完整歷史並提醒回診，由醫師進行正式清創與評估。' }
+    ];
+    let aIdx = 0, aPlay = true;
+    function renderAnim(i) {
+      aIdx = (i + ASTEPS.length) % ASTEPS.length;
+      const s = ASTEPS[aIdx];
+      document.getElementById('a-stage-pill').textContent = s.pill;
+      document.getElementById('a-ph').textContent = s.ph;
+      document.getElementById('a-dt').textContent = s.dt;
+      document.getElementById('a-rel').textContent = s.rel;
+      document.getElementById('a-desc-title').textContent = s.t;
+      document.getElementById('a-desc-body').textContent = s.d;
+      document.getElementById('a-nfc-txt').textContent = s.nfc;
+      document.getElementById('a-nfc-pulse').style.display = s.pulse ? 'block' : 'none';
+      const ex = document.getElementById('a-exudate');
+      ex.setAttribute('fill', s.col); ex.setAttribute('stroke', s.col);
+
+      // Update nanoparticle shell visual (closed vs dashed opened)
+      const shells = document.getElementById('np-shells');
+      const xs = [80, 144, 208, 266];
+      shells.innerHTML = xs.map(x => s.opened
+        ? `<circle cx="${x}" cy="173" r="12" fill="none" stroke="var(--error)" stroke-width="2.2" stroke-dasharray="4 3"/>`
+        : `<circle cx="${x}" cy="173" r="11" fill="var(--background)" stroke="var(--success)" stroke-width="2.5"/><circle cx="${x}" cy="173" r="4.5" fill="var(--primary)"/>`
+      ).join('');
+
+      // Bacteria rods
+      const bPos = [[88,258],[156,286],[224,252],[292,290],[364,264],[440,286],[120,296],[258,274],[410,248]];
+      document.getElementById('a-bacteria').innerHTML = bPos.slice(0, s.bact).map(([x,y],k) =>
+        `<rect x="${x}" y="${y}" width="18" height="7" rx="3.5" fill="var(--error)" transform="rotate(${(k*37)%180} ${x+9} ${y+3.5})"/>`
+      ).join('');
+
+      // Released silver/PHMB dots
+      const dPos = [[74,234],[110,268],[146,242],[184,278],[218,236],[252,286],[286,248],[132,292],[204,262],[274,268],[96,248],[172,250]];
+      document.getElementById('a-drug-dots').innerHTML = dPos.slice(0, s.drugs).map(([x,y]) =>
+        `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--primary)" class="float-soft"/>`
+      ).join('');
+
+      document.querySelectorAll('.astep-btn').forEach(b => {
+        const on = parseInt(b.dataset.astep, 10) === aIdx;
+        b.className = 'astep-btn py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] ' +
+          (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--background)] text-[var(--foreground)]');
+      });
+    }
+    document.querySelectorAll('.astep-btn').forEach(b => b.onclick = () => { aPlay = false; updateAPlay(); renderAnim(parseInt(b.dataset.astep, 10)); });
+    document.getElementById('a-prev').onclick = () => { aPlay = false; updateAPlay(); renderAnim(aIdx - 1); };
+    document.getElementById('a-next').onclick = () => { aPlay = false; updateAPlay(); renderAnim(aIdx + 1); };
+    function updateAPlay() { document.getElementById('a-play').textContent = aPlay ? '⏸ 自動播放' : '▶ 自動播放'; }
+    document.getElementById('a-play').onclick = () => { aPlay = !aPlay; updateAPlay(); };
+    setInterval(() => { if (aPlay && !document.getElementById('main-anim').classList.contains('hidden')) renderAnim(aIdx + 1); }, 3400);
+    renderAnim(0);
+
+    // ===== TAB 2: IPHONE COMPANION APP =====
+    window.openPhoneApp = function(scr) {
+      ['home', 'sensa', 'trend', 'log', 'doc', 'set'].forEach(id => {
+        document.getElementById('ps-' + id).classList.toggle('hidden', id !== scr);
+      });
+      if (scr === 'trend') drawPhoneTrends();
+    };
+
+    let pState = { ph: 6.80, dt: 0.0, rel: 0, cgm: 112, phase: 0 };
+    let simTimer = null;
+    function syncPhoneUI() {
+      const { ph, dt, rel, cgm, phase } = pState;
+      const bad = ph >= 7.4 || dt >= 2.2;
+      document.getElementById('w-main').textContent = `pH ${ph.toFixed(2)} · ΔT +${dt.toFixed(1)}°C`;
+      const wd = document.getElementById('w-dot');
+      wd.textContent = bad ? '疑似感染' : '狀態正常';
+      wd.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold ' + (bad ? 'bg-[#3d181b] text-[#ff5e5e]' : 'bg-[#14332a] text-[#3ad6a4]');
+      document.getElementById('app-badge').classList.toggle('hidden', !bad);
+      document.getElementById('p-push').classList.toggle('hidden', !bad);
+      document.getElementById('p-push-txt').textContent = `pH ${ph.toFixed(2)} · 雙 NTC ΔT +${dt.toFixed(1)}°C，請檢查傷口並儘速就醫。`;
+      document.getElementById('p-alert').classList.toggle('hidden', rel < 30);
+
+      // Rings
+      const phFrac = Math.max(0.08, Math.min(1, (ph - 5.5) / 3.0));
+      const dtFrac = Math.max(0.08, Math.min(1, dt / 3.5));
+      const relFrac = Math.max(0.05, rel / 100);
+      const rPh = document.getElementById('ring-ph');
+      rPh.setAttribute('stroke-dasharray', `${(phFrac * 478).toFixed(0)} 478`);
+      rPh.setAttribute('stroke', ph >= 7.4 ? '#ff5e5e' : '#3ad6a4');
+      const rDt = document.getElementById('ring-dt');
+      rDt.setAttribute('stroke-dasharray', `${(dtFrac * 377).toFixed(0)} 377`);
+      rDt.setAttribute('stroke', dt >= 2.2 ? '#f6bd4b' : '#4cc9e8');
+      document.getElementById('ring-rel').setAttribute('stroke-dasharray', `${(relFrac * 276).toFixed(0)} 276`);
+      document.getElementById('ring-t1').textContent = phase === 2 ? '推論抑菌' : (bad ? '異常警示' : '正常');
+      document.getElementById('ring-t2').textContent = phase === 2 ? '外殼已開' : '10min 記錄中';
+
+      [0,1,2,3].forEach(i => {
+        const el = document.getElementById('st-' + i);
+        el.className = 'py-1 rounded font-bold ' + (i === phase ? (bad ? 'bg-[#3d181b] text-[#ff5e5e]' : 'bg-[#14332a] text-[#3ad6a4]') : 'bg-[#1b232a] text-[#8996a0]');
+      });
+
+      document.getElementById('mc-ph').textContent = ph.toFixed(2);
+      document.getElementById('mc-ph-st').textContent = ph >= 7.4 ? '異常' : '正常';
+      document.getElementById('mc-ph-st').style.color = ph >= 7.4 ? '#ff5e5e' : '#3ad6a4';
+      document.getElementById('mc-dt').textContent = `+${dt.toFixed(1)} °C`;
+      document.getElementById('mc-dt-st').textContent = dt >= 2.2 ? '偏高' : '正常';
+      document.getElementById('mc-dt-st').style.color = dt >= 2.2 ? '#f6bd4b' : '#4cc9e8';
+      document.getElementById('mc-dt-sub').textContent = `傷口 ${(30.2 + dt).toFixed(1)}°C − 腳背參考 30.2°C（門檻 +2.2°C）`;
+      document.getElementById('mc-rel').textContent = rel >= 50 ? `推論釋放中（目標 ≥ 85%）` : '≤ 5%（鎖藥態）';
+      document.getElementById('mc-rel-st').textContent = rel >= 50 ? '推論釋放' : '待命';
+      document.getElementById('mc-cgm').textContent = `${cgm} mg/dL`;
+      drawPhoneTrends();
+    }
+
+    function drawPhoneTrends() {
+      const phS = document.getElementById('pt-ph-svg');
+      const dtS = document.getElementById('pt-dt-svg');
+      const xs = [16, 66, 116, 166, 216, 266];
+      const phYs = xs.map((_, i) => 78 - ((6.75 + (pState.ph - 6.75) * Math.pow(i / 5, 1.4)) - 5.5) / 3.0 * 64);
+      const dtYs = xs.map((_, i) => 78 - ((0.1 + (pState.dt - 0.1) * Math.pow(i / 5, 1.4)) / 3.5) * 64);
+      const y74 = 78 - (7.4 - 5.5) / 3.0 * 64;
+      const y22 = 78 - (2.2 / 3.5) * 64;
+      phS.innerHTML = `<line x1="10" y1="${y74.toFixed(1)}" x2="272" y2="${y74.toFixed(1)}" stroke="#ff5e5e" stroke-dasharray="4 3"/><path d="M${xs.map((x,i)=>x+' '+phYs[i].toFixed(1)).join(' L')}" fill="none" stroke="#3ad6a4" stroke-width="2.5"/>`;
+      dtS.innerHTML = `<line x1="10" y1="${y22.toFixed(1)}" x2="272" y2="${y22.toFixed(1)}" stroke="#f6bd4b" stroke-dasharray="4 3"/><path d="M${xs.map((x,i)=>x+' '+dtYs[i].toFixed(1)).join(' L')}" fill="none" stroke="#4cc9e8" stroke-width="2.5"/>`;
+    }
+
+    document.getElementById('btn-sim-inf').onclick = () => {
+      if (simTimer) clearInterval(simTimer);
+      openPhoneApp('sensa');
+      const seq = [
+        { ph: 7.15, dt: 1.3, rel: 10, cgm: 132, phase: 1, cap: '偵測中：pH 與雙 NTC 溫差開始上升，App 記錄趨勢斜率…' },
+        { ph: 7.78, dt: 2.6, rel: 85, cgm: 152, phase: 2, cap: '感染警示：pH 7.78 / ΔT +2.6°C，推論 Eudragit 外殼已開釋放銀／PHMB 抑菌！' },
+        { ph: 7.05, dt: 0.9, rel: 85, cgm: 126, phase: 3, cap: '局部抑菌緩衝中：微環境趨穩，請儘速持 72h 趨勢紀錄回診給醫師評估。' }
+      ];
+      let step = 0;
+      pState = { ...seq[0] }; document.getElementById('sim-cap').textContent = seq[0].cap; syncPhoneUI();
+      simTimer = setInterval(() => {
+        step++;
+        if (step >= seq.length) { clearInterval(simTimer); simTimer = null; return; }
+        pState = { ...seq[step] };
+        document.getElementById('sim-cap').textContent = seq[step].cap;
+        syncPhoneUI();
+      }, 2800);
+    };
+    document.getElementById('btn-sim-rst').onclick = () => {
+      if (simTimer) { clearInterval(simTimer); simTimer = null; }
+      pState = { ph: 6.80, dt: 0.0, rel: 0, cgm: 112, phase: 0 };
+      document.getElementById('sim-cap').textContent = '目前為正常狀態：pH 6.80，雙 NTC 溫差 +0.0°C。';
+      syncPhoneUI();
+    };
+    window.sendDocMsg = function(kind) {
+      const box = document.getElementById('doc-chat');
+      const msg = kind === 'data'
+        ? `已同步腳踝模組 72h 歷史：目前 pH ${pState.ph.toFixed(2)}，雙 NTC 溫差 +${pState.dt.toFixed(1)}°C，血糖 ${pState.cgm} mg/dL。`
+        : 'App 推論敷料已啟動局部消毒緩衝，請問我需要馬上回診嗎？';
+      box.innerHTML += `<div class="p-2.5 rounded-xl bg-[#0d7a7f] text-white max-w-[88%] ml-auto">${msg}</div>`;
+      setTimeout(() => {
+        box.innerHTML += `<div class="p-card2 p-2.5 max-w-[88%]">陳醫師：收到您的 10 分鐘趨勢曲線！局部消毒僅作緩衝，建議 24 小時內回傷口門診評估清創，勿自行停藥。</div>`;
+      }, 500);
+    };
+    syncPhoneUI();
+
+    // ===== TAB 3: ISOMETRIC 3D EXPLODED STRUCTURE (with horizontal drag-to-rotate!) =====
+    const ISO_INFO = {
+      l4: { t: 'L4 透明 PU 薄膜（Tegaderm 類）＋ 矽膠邊框', b: '取代原本不透氣的 PDMS。擋水、擋外部細菌同時具備高透濕率（MVTR），維持中央傷口肉眼可視且避免浸潤。' },
+      l3: { t: 'L3 泡棉／親水纖維環（中央挖透明觀察窗）', b: '補上原設計缺少的滲液吸收管理；乾燥傷口版本可在中央觀察窗內放置薄層微酸水凝膠。' },
+      l2: { t: 'L2 1 cm² 透明 PET 感測條（電極朝下、隨換藥換新）', b: '印製 PANI pH 工作電極、固態 PVB/NaCl 保護 Ag/AgCl 參考電極與 NTC 熱敏電阻（4%/°C，靈敏度為金箔 13 倍且不怕走路拉扯）。' },
+      l1: { t: 'L1 多孔矽膠網 ＋ Eudragit S100 銀／PHMB 微粒', b: '不沾黏減少肉芽撕裂；感測條正下方開孔、不塗藥；pH ≥ 7 才溶解釋放低抗藥消毒劑；全乾式儲存無 PLGA 水解漏藥。' },
+      ext: { t: '外接可重複使用腳踝模組（NXP NHS31xx / TI RF430FRL15xH）', b: '晶片、天線、小電池與第二顆參考 NTC 全部移出足底，以柔性蛇形排線拉至腳踝：每 10 分鐘自動記錄、零足底壓迫、免脫鞋掃描，並攤平 44% 晶片成本。' }
+    };
+    let isoKey = 'l4', isoAngle = 0;
+    function isoDiamond(cx, cy, rx, ry, skew) {
+      const dx = rx * Math.cos(skew), dy = ry;
+      return `${cx},${cy - dy} ${cx + dx},${cy} ${cx},${cy + dy} ${cx - dx},${cy}`;
+    }
+    function drawIso() {
+      const exp = parseInt(document.getElementById('iso-slider').value, 10) / 100;
+      const gap = 14 + exp * 46;
+      const skew = isoAngle * 0.45;
+      const cx = 235, baseY = 340;
+      const layers = [
+        { k: 'l1', y: baseY - gap * 1.1, col: '#e88274', lbl: 'L1 矽膠網＋消毒微粒（開孔）' },
+        { k: 'l2', y: baseY - gap * 2.1, col: '#e0b262', lbl: 'L2 1cm² 感測條（朝下）' },
+        { k: 'l3', y: baseY - gap * 3.1, col: '#6bc4a6', lbl: 'L3 泡棉環（中央挖窗）' },
+        { k: 'l4', y: baseY - gap * 4.1, col: '#9db4c4', lbl: 'L4 透明 PU 透濕膜' }
+      ];
+      const showMat = exp > 0.78;
+      let html = `
+        <polygon points="${isoDiamond(cx, baseY, 155, 58, skew)}" fill="var(--error)" fill-opacity="0.10" stroke="var(--border)" stroke-dasharray="5 4"/>
+        <text x="${cx}" y="${baseY + 76}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">足底潰瘍傷口床（無硬物壓迫）</text>
+      `;
+      layers.forEach(l => {
+        const on = isoKey === l.k;
+        const rx = l.k === 'l2' ? 92 : 148, ry = l.k === 'l2' ? 34 : 54;
+        html += `<g onclick="pickIso('${l.k}')" style="cursor:pointer">
+          <polygon points="${isoDiamond(cx, l.y, rx, ry, skew)}" fill="${l.col}" fill-opacity="${on ? 0.34 : 0.16}" stroke="${l.col}" stroke-width="${on ? 2.8 : 1.5}"/>
+          ${l.k === 'l3' ? `<polygon points="${isoDiamond(cx, l.y, 76, 28, skew)}" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.2" stroke-dasharray="4 3"/>` : ''}
+          ${exp > 0.25 ? `<line x1="${cx + rx * Math.cos(skew) + 8}" y1="${l.y}" x2="424" y2="${l.y}" stroke="${l.col}" stroke-width="1.2"/><text x="430" y="${l.y + 4}" font-size="12" font-weight="700" fill="${on ? 'var(--foreground)' : 'var(--muted-foreground)'}">${l.lbl}</text>` : ''}
+        </g>`;
+      });
+      // Serpentine ribbon from L2 to External Ankle Module
+      const yL2 = baseY - gap * 2.1;
+      html += `
+        <path d="M${cx + 92*Math.cos(skew)} ${yL2} L460 ${yL2} L472 ${yL2-10} L484 ${yL2+10} L496 ${yL2-10} L508 ${yL2+10} L520 ${yL2} L536 ${yL2}" fill="none" stroke="#e0b262" stroke-width="2.4"/>
+        <g onclick="pickIso('ext')" style="cursor:pointer">
+          <rect x="538" y="${yL2 - 44}" width="88" height="92" rx="10" fill="var(--card)" stroke="${isoKey === 'ext' ? 'var(--primary)' : '#e0b262'}" stroke-width="${isoKey === 'ext' ? 2.8 : 1.6}"/>
+          <text x="582" y="${yL2 - 14}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">腳踝模組</text>
+          <text x="582" y="${yL2 + 6}" text-anchor="middle" font-size="11" fill="var(--foreground)">NFC+電池</text>
+          <text x="582" y="${yL2 + 24}" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">NTC #2</text>
+        </g>
+        ${showMat ? `<text x="20" y="24" font-size="12" font-weight="700" fill="var(--primary)">材質細節模式：點擊任一層查看修正規格</text>` : ''}
+      `;
+      document.getElementById('iso-svg').innerHTML = html;
+    }
+    window.pickIso = function(k) {
+      isoKey = k;
+      document.getElementById('iso-d-title').textContent = ISO_INFO[k].t;
+      document.getElementById('iso-d-body').textContent = ISO_INFO[k].b;
+      document.querySelectorAll('.ibtn').forEach(b => {
+        const on = b.dataset.ik === k;
+        b.className = 'ibtn p-2 rounded-lg text-left text-xs font-bold border border-[var(--border)] ' +
+          (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--background)] text-[var(--foreground)]');
+      });
+      drawIso();
+    };
+    window.setIsoPreset = function(val) { document.getElementById('iso-slider').value = val; drawIso(); };
+    document.getElementById('iso-slider').oninput = drawIso;
+
+    // Horizontal drag-to-rotate on isometric SVG
+    let dragX = null;
+    const dragBox = document.getElementById('iso-drag');
+    dragBox.addEventListener('pointerdown', e => { dragX = e.clientX; dragBox.setPointerCapture(e.pointerId); });
+    dragBox.addEventListener('pointermove', e => {
+      if (dragX === null) return;
+      const dx = e.clientX - dragX; dragX = e.clientX;
+      isoAngle = Math.max(-0.9, Math.min(0.9, isoAngle + dx * 0.006));
+      drawIso();
+    });
+    dragBox.addEventListener('pointerup', () => { dragX = null; });
+    pickIso('l4');
+  </script>
+</body>
+</html>
