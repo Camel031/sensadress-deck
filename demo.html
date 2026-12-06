@@ -461,7 +461,7 @@
       { pill: '1 · 正常癒合', ph: '6.8', dt: '+0.0°C', rel: '≤5%', col: 'var(--success)', nfc: '10min 記錄', pulse: false, opened: false, bact: 2, drugs: 0,
         t: '正常癒合期：外殼緊密鎖藥、每 10 分鐘自動存檔',
         d: 'L2 感測條電極朝下直觸滲出液；Eudragit S100 羧基未解離（洩漏 ≤ 5%），腳踝模組定時記錄個人基線。' },
-      { pill: '2 · 早期感染', ph: '7.6', dt: '+2.6°C', rel: '~50%', col: 'var(--error)', nfc: '異常記錄!', pulse: true, opened: false, bact: 9, drugs: 0,
+      { pill: '2 · 早期感染', ph: '7.6', dt: '+2.6°C', rel: '~50%', col: 'var(--error)', nfc: '異常記錄!', pulse: true, opened: true, bact: 9, drugs: 5,
         t: '細菌增生偏鹼：雙指標異常觸發腳踝 NFC 警示',
         d: '傷口菌落增生使滲出液偏鹼（pH 7.6），雙 NTC 差分溫差達 +2.6°C（≥ 2.2°C），抵銷鞋內環境溫度並於 App 亮紅燈。' },
       { pill: '3 · 鹼性抑菌', ph: '7.8', dt: '+2.4°C', rel: '≥85%', col: 'var(--error)', nfc: '推論釋放態', pulse: true, opened: true, bact: 6, drugs: 12,
@@ -532,7 +532,8 @@
     let simTimer = null;
     function syncPhoneUI() {
       const { ph, dt, rel, cgm, phase } = pState;
-      const bad = ph >= 7.4 || dt >= 2.2;
+      const bad = ph >= 7.4 && dt >= 2.2;
+      const warn = !bad && (ph >= 7.0 || dt >= 1.5);
       document.getElementById('w-main').textContent = `pH ${ph.toFixed(2)} · ΔT +${dt.toFixed(1)}°C`;
       const wd = document.getElementById('w-dot');
       wd.textContent = bad ? '疑似感染' : '狀態正常';
@@ -626,9 +627,9 @@
     const ISO_INFO = {
       l4: { t: 'L4 透明 PU 薄膜（Tegaderm 類）＋ 矽膠邊框', b: '取代原本不透氣的 PDMS。擋水、擋外部細菌同時具備高透濕率（MVTR），維持中央傷口肉眼可視且避免浸潤。' },
       l3: { t: 'L3 泡棉／親水纖維環（中央挖透明觀察窗）', b: '補上原設計缺少的滲液吸收管理；乾燥傷口版本可在中央觀察窗內放置薄層微酸水凝膠。' },
-      l2: { t: 'L2 1 cm² 透明 PET 感測條（電極朝下、隨換藥換新）', b: '印製 PANI pH 工作電極、固態 PVB/NaCl 保護 Ag/AgCl 參考電極與 NTC 熱敏電阻（4%/°C，靈敏度為金箔 13 倍且不怕走路拉扯）。' },
-      l1: { t: 'L1 多孔矽膠網 ＋ Eudragit S100 銀／PHMB 微粒', b: '不沾黏減少肉芽撕裂；感測條正下方開孔、不塗藥；pH ≥ 7 才溶解釋放低抗藥消毒劑；全乾式儲存無 PLGA 水解漏藥。' },
-      ext: { t: '外接可重複使用腳踝模組（NXP NHS31xx / TI RF430FRL15xH）', b: '晶片、天線、小電池與第二顆參考 NTC 全部移出足底，以柔性蛇形排線拉至腳踝：每 10 分鐘自動記錄、零足底壓迫、免脫鞋掃描，並攤平 44% 晶片成本。' }
+      l2: { t: 'L2 1 cm² 透明 PET 感測條（電極朝下、隨換藥換新）', b: '印製 PANI pH 工作電極、固態 PVB/NaCl 保護 Ag/AgCl 參考電極與 NTC 熱敏電阻（~4%/°C，靈敏度約金箔 12 倍且不怕走路拉扯）。' },
+      l1: { t: 'L1 多孔矽膠網 ＋ Eudragit S100 銀／PHMB 微粒', b: '不沾黏減少肉芽撕裂；感測條正下方開孔、不塗藥；pH ≥ 7 才溶解釋放低抗藥消毒劑；全乾式儲存無 PLGA 水解漏藥，優先採低溫 EtO 滅菌。' },
+      ext: { t: '外接可重複使用腳踝模組（NXP NHS3152 / TI RF430FRL152H）', b: '晶片、天線、小電池與第二顆參考 NTC 全部移出足底，以柔性蛇形排線拉至腳踝：每 10 分鐘自動記錄、ISO 14443-A/15693 免脫鞋掃描，並攤平 44% 晶片成本。' }
     };
     let isoKey = 'l4', isoAngle = 0;
     function isoDiamond(cx, cy, rx, ry, skew) {
