@@ -295,7 +295,24 @@
     .reveal { opacity: 1 !important; transform: none !important;
               transition: none !important; animation: none !important; }
     .deck-controls, .deck-progress { display: none !important; }
+    .overlay { display: none !important; }
   }
+
+  /* overlay: the demo slides up over the deck; the deck stays loaded underneath, so closing
+     it returns to the same slide */
+  .overlay{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#0B121B;
+    transform:translateY(100%);visibility:hidden;
+    transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s linear .38s}
+  .overlay.open{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .overlay-bar{flex:0 0 52px;display:flex;align-items:center;gap:24px;padding:0 24px;background:var(--bg2);
+    border-bottom:1px solid var(--line);font-family:var(--body);font-size:16px;color:var(--muted)}
+  .overlay-bar b{color:var(--ink);font-weight:700}
+  .overlay-bar button{margin-left:auto;border:0;background:none;padding:8px 0;cursor:pointer;font:inherit;
+    font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+  .overlay-bar button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .overlay iframe{flex:1 1 auto;width:100%;border:0;background:#0B121B}
+  @media (prefers-reduced-motion:reduce){.overlay,.overlay.open{transition:none}}
+  @media (max-width:600px){.overlay-bar .brand,.overlay-bar .esc{display:none}.overlay-bar{gap:16px;padding:0 16px}}
 </style>
 </head>
 <body>
@@ -605,9 +622,9 @@
             <span class="img-tag">居家情境：手機貼近腳踝模組 ≤ 5 cm 掃描同步（可拆式減壓裝具）</span>
           </div>
           <div class="demo-links">
-            <a class="demo-btn" href="demo.html#anim" target="_blank">運作動畫</a>
-            <a class="demo-btn teal" href="demo.html#phone" target="_blank">App 監控</a>
-            <a class="demo-btn outline" href="demo.html#struct" target="_blank">3D 分層結構</a>
+            <a class="demo-btn" href="demo.html#anim" data-demo="anim">運作動畫</a>
+            <a class="demo-btn teal" href="demo.html#phone" data-demo="phone">App 監控</a>
+            <a class="demo-btn outline" href="demo.html#struct" data-demo="struct">3D 分層結構</a>
           </div>
         </div>
         <div class="demo-right"><svg viewBox="0 0 760 700" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><rect x="0" y="0" width="760" height="700" rx="16" fill="#141F2D" stroke="rgba(188,213,238,0.38)" stroke-width="1.6"/><text x="30" y="50" font-size="27" fill="#BCD5EE" font-weight="700">App 趨勢判讀（每 10 分鐘一筆）</text><line x1="30" y1="74" x2="730" y2="74" stroke="#223043" stroke-width="1.2"/><rect x="30" y="92" width="700" height="236" rx="10" fill="#0E1621" stroke="#223043" stroke-width="1.2"/><line x1="58" y1="262" x2="300" y2="262" stroke="#30425A" stroke-width="1.2" stroke-dasharray="4 4"/><rect x="316" y="100" width="62" height="220" rx="4" fill="rgba(138,151,168,0.16)"/><line x1="316" y1="102" x2="316" y2="318" stroke="#8A97A8" stroke-width="1.4" stroke-dasharray="3 3"/><text x="347" y="124" font-size="17" fill="#8A97A8" text-anchor="middle" font-weight="700">換條</text><line x1="378" y1="248" x2="706" y2="248" stroke="#30425A" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="378" y1="172" x2="706" y2="172" stroke="#EC6A50" stroke-width="1.6" stroke-dasharray="6 4"/><text x="388" y="160" font-size="18" fill="#EC6A50" font-weight="700">本段基線 ＋0.4 pH</text><path d="M58 266 L120 258 L180 264 L240 260 L300 262" fill="none" stroke="#BCD5EE" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M378 248 L440 250 L500 244 L560 228 L620 196 L690 150" fill="none" stroke="#BCD5EE" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="58" cy="266" r="7.5" fill="#6FA3DB" stroke="#0E1621" stroke-width="1.5"/><circle cx="300" cy="262" r="7.5" fill="#6FA3DB" stroke="#0E1621" stroke-width="1.5"/><circle cx="440" cy="250" r="7.5" fill="#6FA3DB" stroke="#0E1621" stroke-width="1.5"/><circle cx="560" cy="228" r="7.5" fill="#BCD5EE" stroke="#0E1621" stroke-width="1.5"/><circle cx="690" cy="150" r="7.5" fill="#EC6A50" stroke="#0E1621" stroke-width="1.5"/><text x="58" y="304" font-size="18" fill="#8A97A8">A 段基線</text><text x="392" y="304" font-size="18" fill="#8A97A8">B 段基線（換條後 4 h 重建）</text><rect x="30" y="348" width="700" height="74" rx="10" fill="rgba(138,151,168,0.12)" stroke="#8A97A8" stroke-width="1.4"/><circle cx="62" cy="385" r="11" fill="#8A97A8"/><text x="88" y="380" font-size="22" fill="#EEF2F6" font-weight="700">灰燈 · 建立中</text><text x="88" y="408" font-size="18" fill="#EEF2F6">換條後 4 h 內、缺值 &gt; 30% 或沒接觸滲液</text><rect x="30" y="434" width="700" height="74" rx="10" fill="rgba(111,163,219,0.14)" stroke="#6FA3DB" stroke-width="1.4"/><circle cx="62" cy="471" r="11" fill="#6FA3DB"/><text x="88" y="466" font-size="22" fill="#6FA3DB" font-weight="700">綠燈 · 穩定</text><text x="88" y="494" font-size="18" fill="#EEF2F6">ΔpH &lt; +0.4 且 ΔT_rel &lt; +2.2°C</text><rect x="30" y="520" width="700" height="74" rx="10" fill="rgba(188,213,238,0.09)" stroke="#BCD5EE" stroke-width="1.4"/><circle cx="62" cy="557" r="11" fill="#BCD5EE"/><text x="88" y="552" font-size="22" fill="#BCD5EE" font-weight="700">黃燈 · 警戒</text><text x="88" y="580" font-size="18" fill="#EEF2F6">任一項超標並持續 6 h → 縮短掃描間隔</text><rect x="30" y="606" width="700" height="74" rx="10" fill="rgba(236,106,80,0.14)" stroke="#EC6A50" stroke-width="1.4"/><circle cx="62" cy="643" r="11" fill="#EC6A50"/><text x="88" y="638" font-size="22" fill="#EC6A50" font-weight="700">紅燈 · 警示</text><text x="88" y="666" font-size="18" fill="#EEF2F6">兩項同時超標並持續 6 h → 通知儘速就醫</text></svg></div>
@@ -866,6 +883,11 @@
   </div>
   <div class="deck-progress"><span id="bar"></span></div>
 </div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ovTitle">
+  <div class="overlay-bar"><span class="brand">SensaDress</span><b id="ovTitle">互動 Demo</b>
+    <button type="button" id="ovClose">回到簡報<span class="esc">（Esc）</span></button></div>
+  <iframe id="ovDemo" title="SensaDress 互動 Demo"></iframe>
+</div>
 <script>
 (function(){
   var stage=document.getElementById('stage');
@@ -884,21 +906,56 @@
     slides.forEach(function(s,j){s.classList.toggle('active',j===i);});
     bar.style.width=((i+1)/n*100)+'%';
     cur.textContent=pad(i+1);
+    if(history.replaceState) history.replaceState(null,'','#'+(i+1));
   }
   window.addEventListener('resize',fit);
   document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
   document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
   document.addEventListener('keydown',function(e){
+    if(isOpen()){ if(e.key==='Escape'){e.preventDefault();closeOv();} return; }
     if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);}
     else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
     else if(e.key==='Home'){show(0);}
     else if(e.key==='End'){show(n-1);}
   });
   document.querySelector('.deck-viewport').addEventListener('click',function(e){
-    if(e.target.closest('.deck-controls') || e.target.closest('a')) return;
+    if(isOpen() || e.target.closest('.deck-controls') || e.target.closest('a')) return;
     if(e.clientX > window.innerWidth*0.35) show(i+1); else show(i-1);
   });
-  fit(); show(0);
+  // Demo overlay: links marked [data-demo] open the demo on that tab inside this page.
+  var ov=document.getElementById('overlay'), ovTitle=document.getElementById('ovTitle');
+  var ovDemo=document.getElementById('ovDemo');
+  var DEMO='demo.html', TABS={anim:'運作動畫',phone:'App 監控',struct:'3D 分層結構'};
+  var trigger=null;
+  function isOpen(){return ov.classList.contains('open');}
+  function openDemo(tab){
+    var moved=false;
+    if(ovDemo.getAttribute('src')){ try{ ovDemo.contentWindow.location.hash=tab; moved=true; }catch(err){} }
+    if(!moved) ovDemo.src=DEMO+'#'+tab;
+    ovTitle.textContent='互動 Demo：'+(TABS[tab]||'');
+    ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+    setTimeout(function(){ try{ovDemo.focus();}catch(err){} },400);
+  }
+  function closeOv(){
+    if(!isOpen()) return;
+    ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');
+    if(trigger){ try{trigger.focus({preventScroll:true});}catch(err){} }
+  }
+  document.addEventListener('click',function(e){
+    var d=e.target.closest('[data-demo]');
+    if(!d) return;
+    e.preventDefault(); e.stopPropagation(); trigger=d;
+    openDemo(d.getAttribute('data-demo'));
+  },true);
+  document.getElementById('ovClose').addEventListener('click',closeOv);
+  window.addEventListener('message',function(e){ if(e.data==='sensadress:close-demo') closeOv(); });
+  // Load the demo in the background once the deck is up, so opening it is instant.
+  window.addEventListener('load',function(){ setTimeout(function(){
+    if(!ovDemo.getAttribute('src')) ovDemo.src=DEMO+'#anim'; },1500); });
+  // The slide number lives in the URL (#N), so a reload or a shared link keeps the page.
+  function fromHash(){ var h=parseInt((location.hash||'').slice(1),10); return isNaN(h)?0:h-1; }
+  window.addEventListener('hashchange',function(){ var k=fromHash(); if(k!==i) show(k); });
+  fit(); show(fromHash());
 })();
 </script>
 </body>
