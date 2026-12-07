@@ -6,212 +6,367 @@
 <title>SensaDress 互動 Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE clinical bench demo shown during a class presentation, calm and exact
-   IDEA the instruction leaflet and bench rig that would ship with the dressing
-   PICTURE per tab: live cross-section, phone beside a 72 h replay, exploded layers
-   COLOUR the deck's palette: navy ground, cream ink, teal safe, gold watch, coral alarm
-   TYPE Noto Serif TC for titles, Plus Jakarta Sans + Noto Sans TC for text and numbers
-   LAYOUT title row with tabs; picture left, controls right; one column under 860px */
-:root{color-scheme:light dark;
-  --bg:light-dark(#F5F2EA,#0F1B2D);--panel:light-dark(#FFFFFF,#16263E);--panel2:light-dark(#ECE7DC,#1D314F);
-  --ink:light-dark(#13203A,#F4ECD9);--body:light-dark(#3A4557,#D4CFC3);--muted:light-dark(#5C687B,#95A2B6);
-  --line:light-dark(#DDD6C8,#263B59);--line2:light-dark(#C4BAA5,#375175);
-  --gold:light-dark(#93640F,#E0B262);--teal:light-dark(#1F7D5D,#6BC4A6);--coral:light-dark(#B4473A,#E88274);--gray:light-dark(#6E7889,#95A2B6);
-  --serif:'Noto Serif TC','Songti TC',Georgia,serif;
+/* VOICE clinical bench demo for a class talk: calm, exact, lit like an instrument
+   IDEA the dressing's instructions-for-use plate: a cut-away drawing with live gauges beside it
+   PICTURE tab 1 a lit cross-section of foot skin, wound and the four layers; tab 2 the app on a handset beside a 72 h replay; tab 3 extruded exploded layers
+   COLOUR the deck's night navy as one fixed palette: cream ink, teal safe, gold watch, coral alarm, warm skin tones only inside drawings
+   TYPE Noto Serif TC for the title, Plus Jakarta Sans with Noto Sans TC for text and figures
+   LAYOUT header band with tabs; drawing left, gauges right on a laptop; one column under 960px in the order drawing, gauges, text */
+:root{color-scheme:dark;--bg:#0B1524;--band:#0F1B2D;--panel:#132238;--panel2:#1B2E4A;--well:#0D1929;--ink:#F4ECD9;--body:#D4CFC3;--muted:#95A2B6;--line:#223652;--line2:#35507A;--gold:#E0B262;--teal:#6BC4A6;--coral:#E88274;--gray:#95A2B6;
+  --serif:'Noto Serif TC','Songti TC',Georgia,serif;--num:'Plus Jakarta Sans','Noto Sans TC',system-ui,sans-serif;
   --sans:'Plus Jakarta Sans','Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
-button,input{font:inherit}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 svg text{font-family:var(--sans)}
-.wrap{max-width:1240px;margin:0 auto;padding:20px max(16px,3vw) 28px}
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-h1{font:700 clamp(28px,3.4vw,40px)/1.1 var(--serif);margin:0;text-wrap:balance}
-.sub{margin:6px 0 0;color:var(--muted);font-size:15px}
-.back{display:inline-block;margin-top:6px;font-size:14px;color:var(--muted)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
-.tabs a[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.view{padding-top:20px}
-.view[hidden]{display:none}
-.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:var(--panel2);font-weight:700;font-size:14px}
-.pill i,.lamp i{width:12px;height:12px;border-radius:50%;background:currentColor;flex:none}
-.note{color:var(--muted);font-size:14px;margin:10px 0 0}
-.xs-wrap{overflow-x:auto;margin-top:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
-.xs-wrap svg{display:block;width:100%;min-width:620px;height:auto}
-.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:700;font-size:15px}
-.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.pri{background:var(--teal);color:var(--bg);border-color:var(--teal)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.steps .btn{padding:0 6px;font-size:14px}
-.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.stat{background:var(--panel2);border-radius:10px;padding:10px 12px}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.stat b{font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lamp{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:10px;border:1.5px solid currentColor;font-size:15px}
-.lamp b{font-size:18px}
-.lamp span{color:var(--body)}
-.desc{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
-.desc h3{margin:0 0 4px;font-size:16px}
-.desc p{margin:0;font-size:15px;color:var(--body)}
-.drift{animation:drift 2.2s ease-in-out infinite}
-@keyframes drift{50%{transform:translateY(5px)}}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+.hdr{background:var(--band);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{flex:none}
+h1{font:700 clamp(24px,2.8vw,34px)/1.1 var(--serif);margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:15px;font-weight:700}
+.back:hover{color:var(--ink);background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tabs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;color:var(--muted);font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,color .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-selected=true]{background:var(--ink);color:var(--band)}
+main{padding-block:22px 8px}
+.card{background:linear-gradient(180deg,#16294A33,transparent 140px),var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:start}
+.side{display:grid;gap:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-weight:700;font-size:15px;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#0B1524}
+.btn .i-pause{display:none}
+.btn.playing .i-pause{display:block}
+.btn.playing .i-play{display:none}
+.hint{color:var(--muted);font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;background:color-mix(in srgb,currentColor 15%,transparent)}
+.chip i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;flex:none}
+.chip span{color:var(--body);font-weight:500}
+/* tab 1 */
+.stepper{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px 11px;border-radius:12px;border:1px solid var(--line);background:var(--well);text-align:left;font-weight:700;font-size:15px;overflow:hidden;transition:border-color .2s,background .2s}
+.st .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--panel2);font:700 13px/1 var(--num);flex:none}
+.st .d{width:8px;height:8px;border-radius:50%;margin-left:auto;flex:none;background:var(--c)}
+.st .p{position:absolute;left:0;right:0;bottom:0;height:3px}
+.st .p i{display:block;height:100%;width:0;background:var(--c)}
+.st:hover{border-color:var(--line2)}
+.st.on{border-color:var(--c);background:var(--panel2)}
+.st.on .n{background:var(--c);color:var(--band)}
+.st.on .p i{width:100%}
+.st.on.run .p i{animation:fill 4.2s linear forwards}
+@keyframes fill{from{width:0}to{width:100%}}
+.ibtn{width:52px;padding:0}
+.xs-wrap{overflow-x:auto;margin-top:12px;border-radius:14px;background:radial-gradient(90% 80% at 42% 30%,#14273F,var(--well) 72%);border:1px solid var(--line)}
+.xs-wrap svg{display:block;width:100%;min-width:640px;height:auto}
+.cap{margin-top:14px}
+.cap h3{margin:0;font-size:19px;line-height:1.35;text-wrap:balance}
+.cap p{margin:4px 0 0;color:var(--body);font-size:15.5px;max-width:72ch}
+.g-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.g-h h3{margin:0;font-size:18px}
+.g-s{margin:2px 0 0;color:var(--muted);font-size:14px}
+.g-num{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.g-num b{font:700 46px/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.g-num span{color:var(--muted);font-size:14px}
+.scale{position:relative;margin-top:18px;height:14px}
+.zones{display:flex;height:100%;border-radius:7px;overflow:hidden}
+.zones i{display:block}
+.z1{flex:25;background:#2E6F5F}
+.z2{flex:25;background:linear-gradient(90deg,#2E6F5F,#8E7A3F)}
+.z3{flex:50;background:linear-gradient(90deg,#9E7A3A,#B65A4E)}
+.pin{position:absolute;top:50%;left:0;width:24px;height:24px;border-radius:50%;background:var(--ink);border:5px solid var(--panel);box-shadow:0 0 0 2px var(--ink),0 4px 10px rgba(0,0,0,.5);transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.3,.7,.2,1)}
+.ticks{position:relative;height:20px;margin-top:10px;font:500 13px/1.4 var(--num);color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.ticks .k{color:var(--gold);font-weight:700}
+.zl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:13px}
+.zl span:first-child{color:var(--teal)}
+.zl span:last-child{color:var(--coral)}
+.meter{margin-top:16px}
+.m-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--muted)}
+.m-h b{font:700 22px/1.2 var(--num);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-t{position:relative;height:10px;margin-top:6px;border-radius:5px;background:var(--well);box-shadow:inset 0 0 0 1px var(--line)}
+.m-t i{display:block;height:100%;width:0;border-radius:5px;transition:width .8s cubic-bezier(.3,.7,.2,1),background .3s}
+.m-t em{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;border-radius:1px;background:var(--coral)}
+.m-l{position:relative;height:18px;margin-top:6px;font:500 13px/1.4 var(--num);color:var(--muted)}
+.m-l span{position:absolute;white-space:nowrap}
+.m-l .r{right:0}
+.m-l .t{transform:translateX(calc(-100% - 6px));color:var(--coral)}
+.wig{transform-box:fill-box;transform-origin:center;animation:wig 2.6s ease-in-out infinite alternate}
+@keyframes wig{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.fall{animation:fall 2.6s ease-in infinite}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
-@keyframes pulse{from{transform:scale(.8);opacity:.9}to{transform:scale(1.7);opacity:0}}
-/* phone tab */
-.pgrid{display:grid;grid-template-columns:350px minmax(0,1fr);gap:24px;align-items:start}
-.phone{width:340px;max-width:100%;height:660px;margin:0 auto;border-radius:46px;padding:10px;background:linear-gradient(150deg,#2E3A47,#11171D);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.scr{height:100%;border-radius:37px;background:#0B1422;color:#EEF2F6;overflow:hidden;display:flex;flex-direction:column;border:1px solid #22344F;font-size:14px}
-.sbar{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 6px;font-size:13px;font-weight:700}
-.island{width:88px;height:22px;border-radius:999px;background:#000}
-.push{margin:0 10px 6px;padding:8px 10px;border-radius:14px;background:#3A1D1C;border:1px solid #E88274;cursor:pointer;text-align:left;color:#EEF2F6;font-size:13px;width:calc(100% - 20px)}
-.push b{color:#E88274}
+@keyframes pulse{from{transform:scale(.8);opacity:.9}to{transform:scale(1.9);opacity:0}}
+/* tab 2 */
+.pgrid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}
+.phone{position:relative;width:340px;max-width:100%;height:680px;margin:0 auto;border-radius:54px;padding:12px;background:linear-gradient(150deg,#5A6573,#1E252D 30%,#0F1418 70%,#3A444F);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 30px 60px -20px rgba(0,0,0,.75)}
+.phone::before{content:'';position:absolute;left:-3px;top:170px;width:3px;height:56px;border-radius:2px 0 0 2px;background:#3A444F;box-shadow:0 -70px 0 #3A444F}
+.phone::after{content:'';position:absolute;right:-3px;top:200px;width:3px;height:88px;border-radius:0 2px 2px 0;background:#3A444F}
+.scr{height:100%;border-radius:43px;background:radial-gradient(130% 55% at 50% 0%,#18385A,#0A1320 64%);color:#EEF2F6;overflow:hidden;display:flex;flex-direction:column;font-size:14px;box-shadow:inset 0 0 0 1px #000}
+.sbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 24px 6px;font:700 14px/1 var(--num)}
+.sbar .ic{display:flex;justify-content:flex-end;align-items:center;gap:5px}
+.island{width:96px;height:28px;border-radius:999px;background:#000}
+.push{margin:4px 10px 6px;padding:10px 12px;border-radius:18px;background:rgba(58,29,28,.92);border:1px solid #E88274;cursor:pointer;text-align:left;color:#EEF2F6;font-size:13px;width:calc(100% - 20px);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.push b{color:#F29A8C}
 .pv{flex:1;overflow-y:auto;padding:6px 14px 12px}
-.pv[hidden]{display:none}
-.pcard{background:#132036;border:1px solid #22344F;border-radius:14px;padding:10px 12px;margin-top:8px}
-.pm{color:#8C9AAD;font-size:12px}
+.pcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:10px 12px;margin-top:8px}
+.pm{color:#9AA8BA;font-size:12.5px}
 .phead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
-.phead button,.lnk{background:none;border:0;color:#6BC4A6;font-weight:700;font-size:13px;padding:6px 0;min-height:32px}
-.clock{font-size:52px;font-weight:700;text-align:center;line-height:1.1;margin-top:10px;font-variant-numeric:tabular-nums}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-.app{background:none;border:0;color:#EEF2F6;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;position:relative;padding:0}
-.ico{width:56px;height:56px;border-radius:16px;background:#132036;border:1px solid #2A3E5C;display:grid;place-items:center}
-.ico.sd{background:#1E6E5A;border-color:#1E6E5A;font-weight:700;font-size:18px}
-.badge{position:absolute;top:-4px;right:14px;width:20px;height:20px;border-radius:50%;background:#E88274;color:#0B1422;font-size:12px;font-weight:700;display:grid;place-items:center}
-.chip{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
-.bar{height:6px;border-radius:3px;background:#22344F;margin-top:6px;overflow:hidden}
+.phead button,.lnk{background:none;border:0;color:#7CD3B5;font-weight:700;font-size:13px;padding:6px 0;min-height:32px}
+.clock{font:300 66px/1.05 var(--num);text-align:center;margin-top:18px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wid{display:block;width:100%;text-align:left;color:inherit;cursor:pointer;margin-top:18px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:20px}
+.app{background:none;border:0;color:#EEF2F6;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;position:relative;padding:0}
+.ico{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(160deg,#25405F,#132238);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 14px rgba(0,0,0,.3)}
+.ico.sd{background:linear-gradient(160deg,#46B08F,#17624F);font:800 18px/1 var(--num)}
+.badge{position:absolute;top:-5px;right:12px;width:22px;height:22px;border-radius:50%;background:#E88274;color:#0B1422;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #0A1320}
+.pchip{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.big{font:700 26px/1.2 var(--num);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:3px}
-.msg{padding:8px 10px;border-radius:12px;margin-top:8px;max-width:90%}
+.msg{padding:8px 11px;border-radius:14px;margin-top:8px;max-width:90%}
 .msg.me{background:#1E6E5A;margin-left:auto}
-.msg.dr{background:#132036;border:1px solid #22344F}
-.pbtn{width:100%;min-height:40px;margin-top:10px;border-radius:10px;border:0;background:#1E6E5A;color:#EEF2F6;font-weight:700}
+.msg.dr{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.pbtn{width:100%;min-height:42px;margin-top:10px;border-radius:12px;border:0;background:#2A8A6E;color:#EEF2F6;font-weight:700}
 .set{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .set input{width:20px;height:20px;accent-color:#6BC4A6}
 .home{display:flex;justify-content:center;padding:8px 0 10px}
-.home button{width:110px;height:6px;border-radius:3px;border:0;background:#4A5966}
-.bench .row b{font-size:18px;font-variant-numeric:tabular-nums}
-.slider{width:100%;margin:12px 0 4px;accent-color:var(--gold);min-height:28px}
-.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.presets .btn{font-size:14px;padding:0 4px}
-.fig{position:relative;height:380px;margin-top:14px}
+.home button{width:120px;height:5px;border-radius:3px;border:0;background:#C9D2DC;opacity:.6}
+.b-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.b-now .k{display:block;font-size:13px;color:var(--muted)}
+.b-now b{font:700 26px/1.25 var(--num);font-variant-numeric:tabular-nums}
+.b-now .hint{margin-left:8px}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:12px 0 6px;background:transparent;--p:50%}
+.range::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--p),var(--panel2) var(--p))}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--ink);border:5px solid var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.range::-moz-range-track{height:8px;border-radius:4px;background:var(--panel2)}
+.range::-moz-range-progress{height:8px;border-radius:4px;background:var(--gold)}
+.range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:5px solid var(--gold)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips .btn{font-size:14px;padding:0 8px;background:var(--well);border-color:var(--line)}
+.chips .btn i{width:9px;height:9px;border-radius:50%;flex:none}
+.chips .btn.on{border-color:var(--ink);background:var(--panel2)}
+.fig{position:relative;height:400px;margin-top:14px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px;font-size:14px;color:var(--body)}
+.sus b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;height:10px;border-radius:5px;background:var(--well);margin-top:6px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.track i{display:block;height:100%}
+.track::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(16.666% - 2px),var(--panel) calc(16.666% - 2px),var(--panel) 16.666%)}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.rule{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--body)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;background:var(--well);transition:background .2s,border-color .2s}
 .rule b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px}
-.rule b i{width:11px;height:11px;border-radius:50%;flex:none}
-.rule.on{border-color:currentColor;background:var(--panel2)}
-.sus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;font-size:14px}
-.sus .track{height:8px;border-radius:4px;background:var(--panel2);margin-top:4px;overflow:hidden}
-.sus .track i{display:block;height:100%;border-radius:4px}
-/* structure tab */
-.iso-wrap{margin-top:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);cursor:grab;touch-action:pan-y;user-select:none}
+.rule b i{width:10px;height:10px;border-radius:50%;flex:none;background:currentColor}
+.rule span{color:var(--body)}
+.rule.on{border-color:currentColor;background:color-mix(in srgb,currentColor 13%,var(--panel))}
+.rule.on b i{box-shadow:0 0 10px currentColor}
+.note{color:var(--muted);font-size:14px;margin:12px 0 0}
+/* tab 3 */
+.grid.tall{align-items:stretch}
+.grid.tall>.card:first-child{display:flex;flex-direction:column}
+.iso-wrap{flex:1;display:grid;align-items:center;margin-top:12px;border-radius:14px;background:radial-gradient(60% 60% at 46% 52%,#1A2F4C,var(--well) 72%);border:1px solid var(--line);cursor:grab;touch-action:pan-y;user-select:none}
 .iso-wrap:active{cursor:grabbing}
 .iso-wrap svg{display:block;width:100%;height:auto}
-.layers{display:grid;gap:6px;margin-top:12px}
-.layers .btn{display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;padding:8px 12px}
-.layers .btn i{width:14px;height:14px;border-radius:4px;flex:none}
-.trade{margin-top:8px;font-size:14px;color:var(--gold)}
-.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-@media(max-width:860px){.grid,.pgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.rules,.sus{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.drift,.pulse{animation:none}}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.row h3{margin:0;font-size:18px}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ctl .btn.on{border-color:var(--ink)}
+.layers{display:grid;gap:6px;margin-top:14px}
+.lb{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--well);text-align:left;font-weight:700;font-size:15px}
+.lb i{width:16px;height:16px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.lb small{margin-left:auto;color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+.lb:hover{border-color:var(--line2)}
+.lb.on{border-color:var(--ink);background:var(--panel2)}
+.desc{margin-top:14px;padding:14px;border-radius:14px;background:var(--well);border:1px solid var(--line)}
+.desc h3{margin:0 0 6px;font-size:16px;line-height:1.4}
+.desc p{margin:0;font-size:15px;color:var(--body)}
+.desc .trade{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--gold)}
+.foot{margin-top:24px;padding:14px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.st .nm{white-space:nowrap}
+.ibtn .pl{display:none}
+@media(max-width:960px){.grid,.pgrid{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.st .d{display:none}}
+@media(max-width:600px){.stepper{grid-template-columns:minmax(0,1fr)}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.ibtn{width:100%}.ibtn .pl{display:inline}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.rules,.sus{grid-template-columns:minmax(0,1fr)}.tabs a{padding:0 12px;font-size:14px}.tabs svg{display:none}.g-num b{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.wig,.fall,.pulse,.st.on.run .p i{animation:none}.pin,.m-t i{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div>
-      <h1>SensaDress 互動 Demo</h1>
-      <p class="sub">糖尿病足潰瘍智慧敷料：感染時發生什麼事、App 怎麼判讀、敷料怎麼分層</p>
-      <a class="back" href="index.html">回到簡報</a>
+<header class="hdr">
+  <div class="wrap top">
+    <div class="brand">
+      <svg class="logo" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="7" width="38" height="30" rx="9" fill="#1D4A40" stroke="#6BC4A6" stroke-width="2"/><rect x="15" y="15" width="14" height="14" rx="3" fill="#0F1B2D" stroke="#E0B262" stroke-width="2"/><circle cx="22" cy="22" r="2.6" fill="#E0B262"/></svg>
+      <div>
+        <h1>SensaDress 互動 Demo</h1>
+        <p class="sub">糖尿病足潰瘍智慧敷料：感染時發生什麼事、App 怎麼判讀、敷料怎麼分層</p>
+      </div>
     </div>
-    <nav class="tabs" role="tablist" aria-label="Demo 分頁">
-      <a href="#anim" role="tab" id="t-anim">運作動畫</a>
-      <a href="#phone" role="tab" id="t-phone">App 監控</a>
-      <a href="#struct" role="tab" id="t-struct">3D 分層結構</a>
-    </nav>
-  </header>
+    <div class="nav">
+      <a class="back" href="index.html"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg>回到簡報</a>
+      <nav class="tabs" role="tablist" aria-label="Demo 分頁">
+        <a href="#anim" role="tab" id="t-anim"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 9h14"/><path d="M2 13c2.5-2 4.5 2 7 0s4.5 2 7 0"/></svg>運作動畫</a>
+        <a href="#phone" role="tab" id="t-phone"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="1.5" width="9" height="15" rx="2.5"/><path d="M8 13.5h2" stroke-linecap="round"/></svg>App 監控</a>
+        <a href="#struct" role="tab" id="t-struct"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 2 16 5.5 9 9 2 5.5Z"/><path d="M2 9.5 9 13l7-3.5M2 13l7 3.5 7-3.5"/></svg>3D 分層結構</a>
+      </nav>
+    </div>
+  </div>
+</header>
 
+<main class="wrap">
   <!-- TAB 1: mechanism animation -->
   <section class="view" id="v-anim" role="tabpanel" aria-labelledby="t-anim">
     <div class="grid">
       <div class="card">
-        <div class="row">
-          <span class="pill" id="a-pill"><i></i><span></span></span>
-          <span class="note" style="margin:0">剖面示意：L4 到 L1 平面分區，電子在腳踝模組</span>
+        <div class="stepper">
+          <div class="steps4" id="a-steps"></div>
+          <button class="btn ibtn" id="a-play" aria-label="暫停自動播放" title="暫停自動播放">
+            <svg class="i-play" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5v11l9-5.5z" fill="currentColor"/></svg>
+            <svg class="i-pause" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="3.5" width="3.5" height="11" rx="1" fill="currentColor"/><rect x="10.5" y="3.5" width="3.5" height="11" rx="1" fill="currentColor"/></svg>
+            <span class="pl" id="a-play-t">暫停自動播放</span>
+          </button>
         </div>
         <div class="xs-wrap">
-          <svg viewBox="0 54 960 336" role="img" aria-label="敷料剖面：感染時 pH 與溫度變化、加強劑量釋放與燈號">
-            <g font-size="14" font-weight="700">
-              <text x="20" y="101" fill="var(--gray)">L4 PU 膜</text>
-              <text x="20" y="150" fill="var(--teal)">L3 泡棉環</text>
-              <text x="20" y="201" fill="var(--gold)">L2 感測條</text>
-              <text x="20" y="242" fill="var(--coral)">L1 矽膠網</text>
-              <text x="20" y="322" fill="var(--muted)">傷口滲液</text>
+          <svg id="xs" viewBox="0 0 920 400" role="img" aria-label="敷料剖面：足底皮膚與傷口、四層敷料和腳踝模組；感染時 pH 與溫度變化、加強劑量釋放與燈號">
+            <defs>
+              <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B27C6C"/><stop offset=".4" stop-color="#7C4B4D"/><stop offset="1" stop-color="#0D1929"/></linearGradient>
+              <linearGradient id="fadeG" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <mask id="fadeM" maskUnits="userSpaceOnUse" x="120" y="190" width="600" height="220"><rect x="120" y="190" width="600" height="220" fill="url(#fadeG)"/></mask>
+              <radialGradient id="heatG"><stop offset="0" stop-color="#FF7A5C" stop-opacity=".9"/><stop offset="1" stop-color="#FF7A5C" stop-opacity="0"/></radialGradient>
+              <linearGradient id="foamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#367F6E"/><stop offset="1" stop-color="#235A4F"/></linearGradient>
+              <pattern id="pores" width="13" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.4" fill="#1C4A41"/><circle cx="9.5" cy="9" r="2" fill="#1C4A41"/></pattern>
+              <pattern id="mesh" width="14" height="14" patternUnits="userSpaceOnUse"><rect x="5" y="4" width="4" height="6" rx="2" fill="#24161E"/></pattern>
+              <radialGradient id="capG" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#FFE6AA"/><stop offset=".55" stop-color="#E0B262"/><stop offset="1" stop-color="#94692B"/></radialGradient>
+              <linearGradient id="bacG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A796"/><stop offset="1" stop-color="#C4584B"/></linearGradient>
+              <linearGradient id="modG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C4A6C"/><stop offset="1" stop-color="#14243A"/></linearGradient>
+              <radialGradient id="haloG"><stop id="halo0" offset="0" stop-color="#6BC4A6" stop-opacity=".6"/><stop id="halo1" offset="1" stop-color="#6BC4A6" stop-opacity="0"/></radialGradient>
+            </defs>
+            <!-- skin and wound -->
+            <g mask="url(#fadeM)">
+              <rect x="120" y="204" width="600" height="196" fill="url(#skinG)"/>
+              <ellipse id="xs-heat" cx="390" cy="296" rx="240" ry="84" fill="url(#heatG)" opacity=".12"/>
+              <path d="M120 206.5H212M568 206.5H720" stroke="#E6B9A4" stroke-width="6"/>
             </g>
-            <rect id="xs-wound" x="140" y="262" width="560" height="118" rx="16" fill="var(--teal)" fill-opacity=".13" stroke="var(--teal)" stroke-width="1.5"/>
+            <path id="xs-ex" d="M212 204C236 204 244 318 300 320L480 320C536 318 544 204 568 204Z" fill="#E6D49A" fill-opacity=".3"/>
+            <rect id="xs-exh" x="330" y="186" width="120" height="19" fill="#E6D49A" fill-opacity=".3"/>
+            <path d="M212 205C236 205 244 318 300 320L480 320C536 318 544 205 568 205" fill="none" stroke="#B4464C" stroke-width="8" stroke-linecap="round"/>
+            <g id="xs-gran"></g>
             <g id="xs-bact"></g>
             <g id="xs-drug"></g>
-            <rect x="150" y="222" width="244" height="30" rx="6" fill="var(--coral)" fill-opacity=".12" stroke="var(--coral)" stroke-width="1.4"/>
-            <rect x="546" y="222" width="144" height="30" rx="6" fill="var(--coral)" fill-opacity=".12" stroke="var(--coral)" stroke-width="1.4"/>
-            <rect x="400" y="222" width="140" height="30" rx="5" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
-            <text x="470" y="242" text-anchor="middle" font-size="13" fill="var(--muted)">開孔不放微粒</text>
-            <g id="xs-shells"></g>
-            <rect x="400" y="180" width="140" height="32" rx="6" fill="var(--gold)" fill-opacity=".2" stroke="var(--gold)" stroke-width="1.8"/>
-            <text x="470" y="201" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">PANI ＋ NTC</text>
-            <g stroke="var(--gold)" stroke-width="3"><line x1="428" y1="212" x2="428" y2="262"/><line x1="470" y1="212" x2="470" y2="262"/><line x1="512" y1="212" x2="512" y2="262"/></g>
-            <rect x="150" y="118" width="244" height="54" rx="8" fill="var(--teal)" fill-opacity=".14" stroke="var(--teal)" stroke-width="1.5"/>
-            <rect x="546" y="118" width="144" height="54" rx="8" fill="var(--teal)" fill-opacity=".14" stroke="var(--teal)" stroke-width="1.5"/>
-            <text x="272" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal)">0.5% PHMB 基礎劑量</text>
-            <g id="xs-base"></g>
-            <rect x="400" y="118" width="140" height="54" rx="6" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/>
-            <text x="470" y="150" text-anchor="middle" font-size="13" fill="var(--muted)">觀察窗</text>
-            <rect x="140" y="84" width="560" height="24" rx="12" fill="var(--gray)" fill-opacity=".14" stroke="var(--gray)" stroke-width="1.4"/>
-            <text x="420" y="101" text-anchor="middle" font-size="13" fill="var(--ink)">透明、透濕、擋外部細菌</text>
-            <path d="M540 196 L712 196 l10 -14 l12 28 l12 -28 l12 28 l10 -14 L780 196" fill="none" stroke="var(--gold)" stroke-width="2.8" stroke-linejoin="round"/>
-            <text x="740" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="var(--gold)">排線</text>
-            <rect x="780" y="64" width="166" height="300" rx="16" fill="var(--panel2)" stroke="var(--teal)" stroke-width="2"/>
-            <text x="863" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">腳踝模組</text>
-            <text x="863" y="114" text-anchor="middle" font-size="13" fill="var(--muted)">重複使用</text>
-            <g font-size="13" fill="var(--ink)" text-anchor="middle">
-              <rect x="794" y="130" width="138" height="38" rx="8" fill="var(--panel)" stroke="var(--line2)"/><text x="863" y="154">NFC 晶片＋記憶體</text>
-              <rect x="794" y="176" width="138" height="38" rx="8" fill="var(--panel)" stroke="var(--line2)"/><text x="863" y="200">CR2032 電池</text>
-              <rect x="794" y="222" width="138" height="38" rx="8" fill="var(--panel)" stroke="var(--line2)"/><text x="863" y="246">NTC #2 參考溫度</text>
+            <!-- L1 silicone mesh, open under the sensor -->
+            <g stroke="#E88274" stroke-opacity=".8" stroke-width="1.3">
+              <rect x="178" y="186" width="152" height="14" rx="4" fill="#5A3A47"/>
+              <rect x="450" y="186" width="152" height="14" rx="4" fill="#5A3A47"/>
             </g>
-            <circle id="xs-ring" cx="863" cy="310" r="18" fill="none" stroke-width="2.4" class="pulse"/>
-            <circle id="xs-lamp" cx="863" cy="310" r="13"/>
-            <text id="xs-lamp-t" x="863" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)"></text>
+            <rect x="178" y="186" width="152" height="14" rx="4" fill="url(#mesh)"/>
+            <rect x="450" y="186" width="152" height="14" rx="4" fill="url(#mesh)"/>
+            <g id="xs-caps"></g>
+            <!-- L3 foam ring with base dose -->
+            <rect x="178" y="72" width="152" height="112" rx="10" fill="url(#foamG)"/>
+            <rect x="450" y="72" width="152" height="112" rx="10" fill="url(#foamG)"/>
+            <g stroke="#6BC4A6" stroke-opacity=".7" stroke-width="1.4">
+              <rect x="178" y="72" width="152" height="112" rx="10" fill="url(#pores)"/>
+              <rect x="450" y="72" width="152" height="112" rx="10" fill="url(#pores)"/>
+            </g>
+            <g id="xs-dose"></g>
+            <path d="M190 73.5H318M462 73.5H590" stroke="#A6EBD3" stroke-opacity=".45" stroke-width="1.5"/>
+            <text x="390" y="112" text-anchor="middle" font-size="14" fill="#95A2B6">觀察窗</text>
+            <text x="390" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#E0B262">L2 感測條</text>
+            <!-- L2 sensor strip, electrodes facing down -->
+            <rect x="344" y="170" width="92" height="12" rx="3" fill="#ECE5D2" stroke="#E0B262" stroke-width="1.4"/>
+            <rect x="352" y="182" width="16" height="4.5" rx="1" fill="#4E9A5C"/>
+            <rect x="382" y="182" width="16" height="4.5" rx="1" fill="#C7CCD1"/>
+            <rect x="412" y="182" width="16" height="4.5" rx="1" fill="#2B2B2B" stroke="#8B939C" stroke-width=".8"/>
+            <!-- cable to the ankle module -->
+            <path id="xs-cable" d="M436 176C444 176 444 168 444 150L444 54C444 38 458 32 476 32L640 32C676 32 694 64 708 100" fill="none" stroke="#0B1524" stroke-width="7" stroke-linecap="round"/>
+            <path d="M436 176C444 176 444 168 444 150L444 54C444 38 458 32 476 32L640 32C676 32 694 64 708 100" fill="none" stroke="#E0B262" stroke-width="3" stroke-linecap="round"/>
+            <text x="580" y="20" text-anchor="middle" font-size="13" fill="#95A2B6">排線＋5 點磁吸接頭</text>
+            <!-- L4 film over everything -->
+            <path d="M140 204C152 204 154 66 180 66L600 66C626 66 628 204 640 204" fill="none" stroke="#C4D2E2" stroke-opacity=".5" stroke-width="5"/>
+            <path d="M141 202C153 202 155 64 180 64L600 64C625 64 627 202 639 202" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+            <rect x="130" y="199" width="24" height="7" rx="3" fill="#C4D2E2" fill-opacity=".75"/>
+            <rect x="626" y="199" width="24" height="7" rx="3" fill="#C4D2E2" fill-opacity=".75"/>
+            <!-- labels in the left gutter -->
+            <g font-size="17" font-weight="700">
+              <text x="16" y="60" fill="#C4D2E2">L4 PU 膜</text>
+              <text x="16" y="122" fill="#6BC4A6">L3 泡棉環</text>
+              <text x="16" y="199" fill="#E88274">L1 矽膠網</text>
+              <text x="16" y="262" fill="#E6D49A">傷口滲液</text>
+            </g>
+            <g font-size="14" fill="#95A2B6">
+              <text x="16" y="79">透濕、擋細菌</text>
+              <text x="16" y="141">0.5% PHMB 基礎</text>
+              <text x="16" y="218">S100 加強劑量</text>
+              <text x="16" y="281">細菌在這裡增生</text>
+            </g>
+            <g stroke="#95A2B6" stroke-opacity=".55" stroke-width="1.2">
+              <path d="M128 70H164M134 126H176M134 193H176M134 266H238"/>
+            </g>
+            <g fill="#95A2B6"><circle cx="164" cy="70" r="2.5"/><circle cx="176" cy="126" r="2.5"/><circle cx="176" cy="193" r="2.5"/><circle cx="238" cy="266" r="2.5"/></g>
+            <!-- ankle module on its strap -->
+            <rect x="690" y="150" width="240" height="84" rx="14" fill="#1A2B42" stroke="#2B4262"/>
+            <path d="M690 162H920M690 222H920" stroke="#3A557C" stroke-dasharray="7 6"/>
+            <rect x="704" y="90" width="14" height="22" rx="3" fill="#E0B262"/>
+            <rect x="716" y="46" width="188" height="308" rx="30" fill="url(#modG)" stroke="#40618C" stroke-width="1.5"/>
+            <rect x="721" y="51" width="178" height="298" rx="26" fill="none" stroke="#fff" stroke-opacity=".07"/>
+            <text x="810" y="84" text-anchor="middle" font-size="17" font-weight="700" fill="#F4ECD9">腳踝模組</text>
+            <text x="810" y="106" text-anchor="middle" font-size="14" fill="#95A2B6">重複使用</text>
+            <circle cx="810" cy="156" r="46" fill="url(#haloG)"/>
+            <circle id="xs-ring" cx="810" cy="156" r="22" fill="none" stroke-width="2.4" class="pulse"/>
+            <circle id="xs-lamp" cx="810" cy="156" r="15"/>
+            <circle cx="805" cy="151" r="4.5" fill="#fff" fill-opacity=".55"/>
+            <text id="xs-lamp-t" x="810" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#F4ECD9"></text>
+            <line x1="740" x2="880" y1="228" y2="228" stroke="#fff" stroke-opacity=".1"/>
+            <rect x="741" y="241" width="18" height="13" rx="3" fill="none" stroke="#6BC4A6" stroke-width="1.6"/>
+            <rect x="745" y="244.5" width="10" height="6" rx="1.5" fill="none" stroke="#6BC4A6" stroke-width="1.4"/>
+            <circle cx="750" cy="283" r="8" fill="#C9CED6" stroke="#8E98A5" stroke-width="1.4"/>
+            <path d="M738 319h7M755 319h7" stroke="#C9CED6" stroke-width="1.6"/>
+            <circle cx="750" cy="319" r="4.5" fill="#2B2B2B" stroke="#8E98A5"/>
+            <g font-size="14" fill="#D4CFC3">
+              <text x="766" y="253">NFC 晶片＋記憶體</text>
+              <text x="766" y="288">CR2032 電池</text>
+              <text x="766" y="324">NTC #2 參考溫度</text>
+            </g>
           </svg>
         </div>
-        <p class="note">給藥看絕對 pH：S100 外殼自己對酸鹼反應，不靠電子開關。警示看相對變化：App 拿每段自己的基線比。慢性傷口一開始就偏鹼時，加強劑量會提早慢慢釋放，所以泡棉的基礎劑量負責保底。</p>
+        <div class="cap"><h3 id="a-t"></h3><p id="a-d"></p></div>
       </div>
-      <div class="card">
-        <div class="steps" id="a-steps"></div>
-        <div class="ctl">
-          <button class="btn" id="a-prev">上一步</button>
-          <button class="btn pri" id="a-play">暫停</button>
-          <button class="btn" id="a-next">下一步</button>
+      <div class="side">
+        <div class="card">
+          <div class="g-h"><h3>給藥看絕對 pH</h3><span class="chip" id="a-rel"><i></i><b></b></span></div>
+          <p class="g-s">S100 外殼自己對酸鹼反應，不靠電子開關</p>
+          <div class="g-num"><b id="a-ph"></b><span>傷口滲液 pH</span></div>
+          <div class="scale" aria-hidden="true">
+            <div class="zones"><i class="z1"></i><i class="z2"></i><i class="z3"></i></div>
+            <span class="pin" id="a-pin"></span>
+          </div>
+          <div class="ticks" aria-hidden="true"><span style="left:0">6.0</span><span style="left:25%">6.5</span><span style="left:50%">7.0</span><span class="k" style="left:70%">7.4 啟動</span><span style="left:100%">8.0</span></div>
+          <div class="zl"><span>pH 6.5：24 h 釋放 ≤ 10%</span><span>7.4：24 h 累積 ≥ 50%</span></div>
         </div>
-        <div class="stats">
-          <div class="stat"><span>絕對 pH（決定給藥）</span><b id="a-ph"></b></div>
-          <div class="stat"><span>ΔpH（警示用）</span><b id="a-dph"></b></div>
-          <div class="stat"><span>ΔT_rel 相對溫差</span><b id="a-dt"></b></div>
-          <div class="stat"><span>L1 加強劑量</span><b id="a-rel"></b></div>
+        <div class="card">
+          <div class="g-h"><h3>警示看相對變化</h3><span class="chip" id="a-lamp"><i></i><b></b><span></span></span></div>
+          <p class="g-s">App 拿本段基線比，兩項都持續 6 h 才亮紅燈</p>
+          <div class="meter">
+            <div class="m-h"><span>ΔpH（近 6 h 中位數 − 基線）</span><b id="a-dph"></b></div>
+            <div class="m-t"><i id="a-dphb"></i><em style="left:33.33%"></em></div>
+            <div class="m-l"><span>0</span><span class="t" style="left:33.33%">門檻 +0.4</span><span class="r">+1.2</span></div>
+          </div>
+          <div class="meter">
+            <div class="m-h"><span>ΔT_rel（同足溫差 − 基線）</span><b id="a-dt"></b></div>
+            <div class="m-t"><i id="a-dtb"></i><em style="left:73.33%"></em></div>
+            <div class="m-l"><span>0</span><span class="t" style="left:73.33%">門檻 +2.2°C</span><span class="r">+3.0</span></div>
+          </div>
         </div>
-        <div class="lamp" id="a-lamp"><i></i><b></b><span></span></div>
-        <div class="desc"><h3 id="a-t"></h3><p id="a-d"></p></div>
       </div>
     </div>
   </section>
@@ -221,13 +376,13 @@ h1{font:700 clamp(28px,3.4vw,40px)/1.1 var(--serif);margin:0;text-wrap:balance}
     <div class="pgrid">
       <div class="phone" id="handset">
         <div class="scr">
-          <div class="sbar"><span id="p-time"></span><span class="island"></span><span>NFC</span></div>
+          <div class="sbar"><span id="p-time"></span><span class="island"></span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#EEF2F6"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#EEF2F6"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#EEF2F6"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#EEF2F6"/></svg><svg width="26" height="13" viewBox="0 0 26 13" aria-hidden="true"><rect x=".75" y=".75" width="21.5" height="11.5" rx="3.5" fill="none" stroke="#EEF2F6" stroke-opacity=".5" stroke-width="1.5"/><rect x="3" y="3" width="14" height="7" rx="1.5" fill="#EEF2F6"/><rect x="23.5" y="4.5" width="2" height="4" rx="1" fill="#EEF2F6" fill-opacity=".5"/></svg></span></div>
           <button class="push" id="p-push" data-scr="mon" hidden><b>SensaDress 紅燈</b><br><span id="p-push-t"></span></button>
           <div class="pv" id="s-home">
             <div class="clock" id="p-clock"></div>
-            <div class="pm" style="text-align:center" id="p-day"></div>
-            <button class="pcard" data-scr="mon" style="width:100%;text-align:left;color:inherit;cursor:pointer">
-              <div class="phead"><b style="color:#6BC4A6">SensaDress 腳踝模組</b><span class="chip" id="w-chip"></span></div>
+            <div class="pm" style="text-align:center;font-size:14px" id="p-day"></div>
+            <button class="wid" data-scr="mon">
+              <div class="phead"><b style="color:#7CD3B5">SensaDress 腳踝模組</b><span class="pchip" id="w-chip"></span></div>
               <div style="font-weight:700;font-size:16px" id="w-main"></div>
               <div class="pm">每 10 分鐘記一筆，點開看詳細</div>
             </button>
@@ -240,18 +395,18 @@ h1{font:700 clamp(28px,3.4vw,40px)/1.1 var(--serif);margin:0;text-wrap:balance}
             </div>
           </div>
           <div class="pv" id="s-mon" hidden>
-            <div class="phead"><button data-scr="home">回主畫面</button><b>SensaDress</b><span class="chip" id="m-seg" style="background:#22344F"></span></div>
+            <div class="phead"><button data-scr="home">回主畫面</button><b>SensaDress</b><span class="pchip" id="m-seg" style="background:rgba(255,255,255,.1)"></span></div>
             <div class="pcard" style="display:flex;align-items:center;gap:14px">
-              <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="38" fill="none" stroke="#22344F" stroke-width="10"/><circle id="m-ring" cx="48" cy="48" r="38" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 48 48)" stroke-dasharray="239 239"/><circle id="m-dot" cx="48" cy="48" r="14"/></svg>
+              <svg width="96" height="96" viewBox="0 0 96 96" style="flex:none"><circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/><circle id="m-ring" cx="48" cy="48" r="38" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 48 48)" stroke-dasharray="239 239"/><circle id="m-dot" cx="48" cy="48" r="14"/></svg>
               <div><div class="big" id="m-state"></div><div class="pm" id="m-act"></div></div>
             </div>
             <div class="pcard">
-              <div class="phead"><span class="pm">ΔpH（近 6 h 中位數 − 本段基線）</span><span class="chip" id="m-ph-c"></span></div>
+              <div class="phead"><span class="pm">ΔpH（近 6 h 中位數 − 本段基線）</span><span class="pchip" id="m-ph-c"></span></div>
               <div class="big" id="m-ph"></div><div class="pm" id="m-ph-s"></div>
               <div class="bar"><i id="m-ph-b"></i></div>
             </div>
             <div class="pcard">
-              <div class="phead"><span class="pm">ΔT_rel（同足溫差 − 本段基線）</span><span class="chip" id="m-dt-c"></span></div>
+              <div class="phead"><span class="pm">ΔT_rel（同足溫差 − 本段基線）</span><span class="pchip" id="m-dt-c"></span></div>
               <div class="big" id="m-dt"></div><div class="pm" id="m-dt-s"></div>
               <div class="bar"><i id="m-dt-b"></i></div>
             </div>
@@ -284,17 +439,21 @@ h1{font:700 clamp(28px,3.4vw,40px)/1.1 var(--serif);margin:0;text-wrap:balance}
           <div class="home"><button data-scr="home" aria-label="回主畫面"></button></div>
         </div>
       </div>
-      <div class="card bench">
-        <div class="row">
-          <div><b id="b-time"></b> <span class="note" id="b-seg" style="margin:0"></span></div>
-          <button class="btn pri" id="b-play">播放 72 h</button>
+      <div class="card">
+        <div class="b-head">
+          <div class="b-now"><span class="k">回放時間</span><b id="b-time"></b><span class="hint" id="b-seg"></span></div>
+          <button class="btn pri" id="b-play">
+            <svg class="i-play" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.5v11l9-5.5z" fill="currentColor"/></svg>
+            <svg class="i-pause" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="3.5" width="3.5" height="11" rx="1" fill="currentColor"/><rect x="10.5" y="3.5" width="3.5" height="11" rx="1" fill="currentColor"/></svg>
+            <span>播放 72 h</span>
+          </button>
         </div>
-        <input class="slider" type="range" id="b-slider" min="0" max="432" value="288" aria-label="時間（小時）">
-        <div class="presets">
-          <button class="btn" data-t="228">換條後建基線</button>
-          <button class="btn" data-t="288">綠燈</button>
-          <button class="btn" data-t="384">黃燈</button>
-          <button class="btn" data-t="420">紅燈</button>
+        <input class="range" type="range" id="b-slider" min="0" max="432" value="288" aria-label="時間（小時）">
+        <div class="chips" id="b-presets">
+          <button class="btn" data-t="228"><i style="background:var(--gray)"></i>換條後建基線</button>
+          <button class="btn" data-t="288"><i style="background:var(--teal)"></i>綠燈</button>
+          <button class="btn" data-t="384"><i style="background:var(--gold)"></i>黃燈</button>
+          <button class="btn" data-t="420"><i style="background:var(--coral)"></i>紅燈</button>
         </div>
         <div class="fig"><svg id="b-fig" aria-label="72 小時 pH 與溫差趨勢，含每段基線與門檻"></svg></div>
         <div class="sus">
@@ -309,25 +468,33 @@ h1{font:700 clamp(28px,3.4vw,40px)/1.1 var(--serif);margin:0;text-wrap:balance}
 
   <!-- TAB 3: exploded layers -->
   <section class="view" id="v-struct" role="tabpanel" aria-labelledby="t-struct" hidden>
-    <div class="grid">
+    <div class="grid tall">
       <div class="card">
-        <div class="row"><span class="pill">爆炸圖：點任一層看規格</span><span class="note" style="margin:0">左右拖曳或用方向鍵旋轉</span></div>
+        <div class="row"><h3>爆炸圖：點任一層看規格</h3><span class="hint">左右拖曳或用方向鍵旋轉</span></div>
         <div class="iso-wrap" id="iso-wrap" tabindex="0" aria-label="敷料分層爆炸圖，可旋轉">
-          <svg id="iso" viewBox="0 0 760 460"></svg>
+          <svg id="iso" viewBox="0 0 760 480">
+            <defs>
+              <linearGradient id="isoSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B98473"/><stop offset="1" stop-color="#8A5853"/></linearGradient>
+              <radialGradient id="isoWound"><stop offset="0" stop-color="#D86A6E"/><stop offset=".7" stop-color="#A93F47"/><stop offset="1" stop-color="#8A3940"/></radialGradient>
+              <radialGradient id="isoCap" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#FFE6AA"/><stop offset=".6" stop-color="#E0B262"/><stop offset="1" stop-color="#94692B"/></radialGradient>
+              <linearGradient id="isoFilm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#C4D2E2" stop-opacity=".08"/><stop offset="1" stop-color="#C4D2E2" stop-opacity=".16"/></linearGradient>
+              <linearGradient id="isoMod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C4A6C"/><stop offset="1" stop-color="#14243A"/></linearGradient>
+            </defs>
+            <g id="iso-g"></g>
+          </svg>
         </div>
       </div>
       <div class="card">
-        <div class="row"><b>組合</b><b>展開</b></div>
-        <input class="slider" type="range" id="iso-e" min="0" max="100" value="70" aria-label="分層展開程度">
+        <div class="row"><h3>分層展開</h3><span class="hint">組合到全開</span></div>
+        <input class="range" type="range" id="iso-e" min="0" max="100" value="70" aria-label="分層展開程度">
         <div class="ctl"><button class="btn" data-e="0">組合</button><button class="btn" data-e="70">展開</button><button class="btn" data-e="100">全開</button></div>
         <div class="layers" id="iso-btns"></div>
         <div class="desc"><h3 id="iso-t"></h3><p id="iso-b"></p><p class="trade" id="iso-tr"></p></div>
       </div>
     </div>
   </section>
-
-  <p class="foot">115-1 生物醫學工程概論期末報告 SensaDress 小組的研發設計原型。所有數值為示意資料；這不是醫療器材，不作診斷，傷口處置由醫師決定。</p>
-</div>
+</main>
+<div class="wrap"><p class="foot">115-1 生物醫學工程概論期末報告 SensaDress 小組的研發設計原型。所有數值為示意資料；這不是醫療器材，不作診斷，傷口處置由醫師決定。</p></div>
 
 <script>
 {
@@ -356,70 +523,109 @@ function route() {
 
 /* ---------- tab 1: mechanism animation ---------- */
 const STEPS = [
-  { n: '癒合中', ph: 6.40, dph: 0.00, dt: 0.1, light: 'green', open: false, bact: 2,
+  { n: '癒合中', ph: 6.40, dph: 0.00, dt: 0.1, light: 'green', open: false, bact: 2, ex: ['#E6D49A', 0.30], heat: 0.12,
     t: '癒合中：外殼不溶，只有泡棉基礎劑量',
     d: '傷口 pH 約 6.4。Eudragit S100 在 pH ≤ 6.5 不溶，加強劑量鎖在微粒裡（24 h 釋放 ≤ 10%）；泡棉的 0.5% PHMB 持續抑菌。腳踝模組每 10 分鐘記一筆。' },
-  { n: '細菌增生', ph: 6.85, dph: 0.45, dt: 1.0, light: 'yellow', open: false, bact: 6,
+  { n: '細菌增生', ph: 6.85, dph: 0.45, dt: 1.0, light: 'yellow', open: false, bact: 6, ex: ['#DCCB7A', 0.42], heat: 0.32,
     t: '細菌增生：ΔpH 先超標，亮黃燈',
     d: 'pH 近 6 h 中位數比本段基線高 0.45，已持續 6 h；溫差只上升 1.0°C。只有一項超標，所以是黃燈，提醒縮短掃描間隔。pH 還低於 7.0，外殼沒有溶解。' },
-  { n: '感染惡化', ph: 7.50, dph: 1.10, dt: 2.4, light: 'red', open: true, bact: 9,
+  { n: '感染惡化', ph: 7.50, dph: 1.10, dt: 2.4, light: 'red', open: true, bact: 9, ex: ['#C9C46A', 0.55], heat: 0.85,
     t: '感染惡化：兩項都超標 6 h，紅燈；外殼溶解放藥',
     d: '滲液偏鹼到 pH 7.5，S100 外殼溶解，加強劑量釋放（7.4 啟動：PBS 37°C、24 h 累積 ≥ 50%）。ΔpH ≥ +0.4 且 ΔT_rel ≥ +2.2°C 都持續 6 h，App 亮紅燈並通知儘速就醫。' },
-  { n: '回診換新', ph: 6.90, dph: null, dt: null, light: 'gray', open: false, bact: 3,
+  { n: '回診換新', ph: 6.90, dph: null, dt: null, light: 'gray', open: false, bact: 3, ex: ['#E6D49A', 0.30], heat: 0.2,
     t: '回診：醫師處置，換新敷料後重建基線',
     d: '手機讀出 72 h 紀錄給醫師。PHMB 只是爭取時間，清創與是否用抗生素由醫師決定。新感測條的 ID 電阻不同，App 自動開新段：1 h 穩定期加 3 h 基線，這段時間灰燈不判讀。' }
 ];
-const SHELLS = [178, 234, 290, 346, 584, 646];
-const BACT = [[180, 300], [262, 338], [330, 296], [420, 330], [508, 300], [600, 340], [660, 304], [230, 360], [560, 362]];
-const DRUG = [[172, 280], [200, 318], [232, 290], [262, 312], [296, 280], [330, 322], [352, 292], [580, 284], [610, 318], [646, 290], [670, 324], [214, 346]];
-$('xs-base').innerHTML = [160, 186, 212, 238, 264, 290, 316, 342, 368, 560, 586, 612, 638, 664]
-  .map((x, k) => `<circle cx="${x + (k % 2) * 6}" cy="${158 + (k % 3) * 4}" r="2.4" fill="var(--teal)"/>`).join('');
-$('a-steps').innerHTML = STEPS.map((s, i) => `<button class="btn" data-a="${i}">${i + 1} ${s.n}</button>`).join('');
-let aIdx = 0, aPlay = !reduce;
+const CAPS = [196, 230, 264, 298, 482, 516, 550, 584];
+const BACT = [[262, 238, 20], [306, 268, 140], [356, 244, 70], [404, 288, 160], [448, 252, 30], [500, 276, 110], [520, 238, 80], [336, 302, 10], [468, 304, 150]];
+let s1 = 7;
+const r1 = () => (s1 = s1 * 16807 % 2147483647) / 2147483647;
+let dose = '';
+[[178, 330], [450, 602]].forEach(([a, z]) => {
+  for (let k = 0; k < 16; k++) dose += `<circle cx="${(a + 9 + r1() * (z - a - 18)).toFixed(1)}" cy="${(82 + r1() * 92).toFixed(1)}" r="2.3" fill="#9BE8CD"/>`;
+});
+$('xs-dose').innerHTML = dose;
+let gran = '';
+for (let x = 292; x <= 488; x += 14) gran += `<circle cx="${x}" cy="${x % 28 ? 322 : 320}" r="5.5" fill="#C4545A"/>`;
+$('xs-gran').innerHTML = gran;
+$('a-steps').innerHTML = STEPS.map((s, i) => `<button class="st" data-a="${i}" style="--c:${LIGHT[s.light].p}"><span class="n">${i + 1}</span><span class="nm">${s.n}</span><i class="d"></i><span class="p"><i></i></span></button>`).join('');
+
+let aIdx = 0, aPlay = !reduce, aT = null;
+function schedule() {
+  clearTimeout(aT);
+  if (aPlay) aT = setTimeout(() => { if ($('v-anim').hidden) schedule(); else renderAnim(aIdx + 1); }, 4200);
+}
+function meter(id, v, max, lim, d, u) {
+  const bar = $(id + 'b');
+  if (v === null) { $(id).textContent = '重建基線中'; bar.style.width = '0'; return; }
+  $(id).textContent = sign(v, d) + u;
+  bar.style.width = Math.min(100, v / max * 100) + '%';
+  bar.style.background = v >= lim ? 'var(--coral)' : 'var(--teal)';
+}
 function renderAnim(i) {
   aIdx = (i + STEPS.length) % STEPS.length;
   const s = STEPS[aIdx], L = LIGHT[s.light];
-  const pill = $('a-pill');
-  pill.style.color = L.c;
-  pill.lastElementChild.textContent = `${aIdx + 1} / 4  ${s.n}`;
-  $('a-ph').textContent = s.ph.toFixed(2);
-  $('a-dph').textContent = s.dph === null ? '重建中' : sign(s.dph, 2);
-  $('a-dt').textContent = s.dt === null ? '重建中' : sign(s.dt, 1) + '°C';
-  $('a-rel').textContent = s.open ? '釋放中' : '鎖住';
-  const lamp = $('a-lamp');
-  lamp.style.color = L.c;
-  lamp.children[1].textContent = L.n;
-  lamp.children[2].textContent = L.s;
+  document.querySelectorAll('#a-steps .st').forEach(b => {
+    const on = +b.dataset.a === aIdx;
+    b.classList.toggle('on', on);
+    b.classList.remove('run');
+    b.setAttribute('aria-pressed', String(on));
+    if (on && aPlay) { void b.offsetWidth; b.classList.add('run'); }
+  });
   $('a-t').textContent = s.t;
   $('a-d').textContent = s.d;
-  const w = $('xs-wound');
-  w.setAttribute('fill', L.c); w.setAttribute('stroke', L.c);
-  $('xs-lamp').setAttribute('fill', L.c);
-  $('xs-ring').setAttribute('stroke', L.c);
+  $('a-ph').textContent = s.ph.toFixed(2);
+  $('a-pin').style.left = Math.max(0, Math.min(100, (s.ph - 6) / 2 * 100)) + '%';
+  const rel = $('a-rel');
+  rel.style.color = s.open ? 'var(--coral)' : 'var(--teal)';
+  rel.querySelector('b').textContent = s.open ? '加強劑量釋放中' : '加強劑量鎖住';
+  meter('a-dph', s.dph, 1.2, 0.4, 2, '');
+  meter('a-dt', s.dt, 3, 2.2, 1, '°C');
+  const lamp = $('a-lamp');
+  lamp.style.color = L.p;
+  lamp.querySelector('b').textContent = L.n;
+  lamp.querySelector('span').textContent = L.s;
+  ['xs-ex', 'xs-exh'].forEach(id => { $(id).setAttribute('fill', s.ex[0]); $(id).setAttribute('fill-opacity', s.ex[1]); });
+  $('xs-heat').setAttribute('opacity', s.heat);
+  $('xs-lamp').setAttribute('fill', L.p);
+  $('halo0').setAttribute('stop-color', L.p);
+  $('halo1').setAttribute('stop-color', L.p);
+  $('xs-ring').setAttribute('stroke', L.p);
   $('xs-ring').style.display = s.light === 'red' ? '' : 'none';
-  $('xs-lamp-t').textContent = s.light === 'red' ? '紅燈，通知手機' : L.n;
-  $('xs-shells').innerHTML = SHELLS.map(x => s.open
-    ? `<circle cx="${x}" cy="237" r="11" fill="none" stroke="var(--coral)" stroke-width="2" stroke-dasharray="4 3"/>`
-    : `<circle cx="${x}" cy="237" r="10" fill="var(--panel)" stroke="var(--teal)" stroke-width="2.4"/><circle cx="${x}" cy="237" r="4" fill="var(--gold)"/>`).join('');
-  $('xs-bact').innerHTML = BACT.slice(0, s.bact).map(([x, y], k) =>
-    `<rect x="${x}" y="${y}" width="20" height="8" rx="4" fill="var(--coral)" transform="rotate(${(k * 41) % 180} ${x + 10} ${y + 4})"/>`).join('');
-  $('xs-drug').innerHTML = (s.open ? DRUG : []).map(([x, y], k) =>
-    `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--gold)" class="drift" style="animation-delay:${(k % 4) * 0.3}s"/>`).join('');
-  document.querySelectorAll('#a-steps .btn').forEach(b => b.classList.toggle('on', +b.dataset.a === aIdx));
+  $('xs-lamp-t').textContent = s.light === 'red' ? '紅燈，通知手機' : `${L.n}，${L.s}`;
+  $('xs-caps').innerHTML = CAPS.map(x => s.open
+    ? `<circle cx="${x}" cy="193" r="8.5" fill="none" stroke="#E88274" stroke-width="1.6" stroke-dasharray="3 4"/><circle cx="${x}" cy="193" r="2.6" fill="#E0B262" fill-opacity=".55"/>`
+    : `<circle cx="${x}" cy="193" r="8" fill="url(#capG)"/><circle cx="${x}" cy="193" r="8" fill="none" stroke="#6BC4A6" stroke-width="2.2"/>`).join('');
+  $('xs-bact').innerHTML = BACT.slice(0, s.bact).map(([x, y, a], k) =>
+    `<g transform="translate(${x} ${y}) rotate(${a})" opacity="${s.light === 'gray' ? 0.55 : 1}"><g class="wig" style="animation-delay:${(-k * 0.37).toFixed(2)}s"><rect x="-11" y="-4.5" width="22" height="9" rx="4.5" fill="url(#bacG)"/><path d="M11 0q3-3 6 0t6 0" fill="none" stroke="#F0A090" stroke-width="1.3" stroke-linecap="round"/></g></g>`).join('');
+  let dg = '';
+  if (s.open) CAPS.forEach((x, ci) => [-4, 2, 7].forEach((o, k) => {
+    const dx = (390 - x) * 0.4, dy = 48 + ((ci * 3 + k) % 4) * 12, del = ((ci + k * 3) % 6) * 0.4;
+    dg += reduce
+      ? `<circle cx="${(x + o + dx * 0.5).toFixed(1)}" cy="${(204 + dy * 0.5).toFixed(1)}" r="3.2" fill="#F2C878"/>`
+      : `<circle class="fall" cx="${x + o}" cy="204" r="3.2" fill="#F2C878" style="--dx:${dx.toFixed(1)}px;--dy:${dy}px;animation-delay:${del.toFixed(2)}s"/>`;
+  }));
+  $('xs-drug').innerHTML = dg;
+  schedule();
 }
-function setPlay(v) { aPlay = v; $('a-play').textContent = aPlay ? '暫停' : '自動播放'; }
+function setPlay(v) {
+  aPlay = v;
+  const b = $('a-play');
+  b.classList.toggle('playing', v);
+  const t = v ? '暫停自動播放' : '自動播放';
+  b.setAttribute('aria-label', t);
+  b.title = t;
+  $('a-play-t').textContent = t;
+}
 $('a-steps').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { setPlay(false); renderAnim(+b.dataset.a); } });
-$('a-prev').onclick = () => { setPlay(false); renderAnim(aIdx - 1); };
-$('a-next').onclick = () => { setPlay(false); renderAnim(aIdx + 1); };
-$('a-play').onclick = () => setPlay(!aPlay);
-setInterval(() => { if (aPlay && !$('v-anim').hidden) renderAnim(aIdx + 1); }, 4200);
+$('a-play').onclick = () => { setPlay(!aPlay); renderAnim(aIdx); };
 setPlay(aPlay);
 renderAnim(0);
 
 /* ---------- tab 2: 72 h data and the alarm rule ---------- */
 const N = 433, ST = 1 / 6, CHANGE = 36;
 const PH = [[0, 7.34], [1, 7.22], [2, 7.20], [4, 7.20], [10, 7.19], [16, 7.22], [22, 7.20], [28, 7.18], [35.99, 7.21],
-  [36, 7.62], [37, 7.48], [38, 7.45], [40, 7.44], [46, 7.44], [49, 7.55], [52, 7.80], [55, 7.93], [60, 7.96], [72, 7.97]];
+  [36, 7.62], [37, 7.48], [38, 7.45], [40, 7.44], [46, 7.44], [49, 7.55], [52, 7.80], [55, 7.93], [60, 7.95], [72, 7.96]];
 const DT = [[0, 1.6], [1, 1.3], [2, 1.2], [12, 1.3], [20, 1.1], [28, 1.2], [35.99, 1.2],
   [36, 1.4], [37, 1.1], [38, 1.0], [40, 1.0], [48, 1.1], [51, 1.6], [54, 2.6], [57, 3.3], [62, 3.4], [72, 3.4]];
 function lerp(pts, h) {
@@ -471,9 +677,8 @@ for (let i = 0; i < N; i++) {
   if (i > 0 && LT[i] !== LT[i - 1] && LT[i] !== 'gray' && LT[i - 1] !== 'gray') EVENTS.push([i, `燈號改為${LIGHT[LT[i]].n}`]);
   if (i > 0 && Math.abs((8 + H[i]) % 12) < 1e-6) EVENTS.push([i, '手機掃描腳踝模組，同步 72 筆']);
 }
-let cur = 288, scr = 'home', playT = null;
+let cur = 288, playT = null;
 function openScr(k) {
-  scr = k;
   ['home', 'mon', 'trend', 'log', 'doc', 'set'].forEach(x => { $('s-' + x).hidden = x !== k; });
 }
 function chip(el, light) { const L = LIGHT[light]; el.textContent = L.n; el.style.background = L.p + '33'; el.style.color = L.p; }
@@ -481,7 +686,7 @@ function mini(svg, arr, i, lim, lo, hi, col) {
   const a = Math.max(0, i - 144), xs = k => 6 + (k - a) / 144 * 268, ys = v => 88 - (v - lo) / (hi - lo) * 80;
   let pts = ''; for (let k = a; k <= i; k++) pts += (k === a ? 'M' : 'L') + xs(k).toFixed(1) + ' ' + ys(arr[k]).toFixed(1);
   const lim2 = lim === null ? '' : `<line x1="6" x2="274" y1="${ys(lim).toFixed(1)}" y2="${ys(lim).toFixed(1)}" stroke="#E88274" stroke-dasharray="4 3"/>`;
-  svg.innerHTML = `<rect x="0" y="0" width="280" height="96" fill="#0B1422"/>${lim2}<path d="${pts}" fill="none" stroke="${col}" stroke-width="2.4"/>`;
+  svg.innerHTML = `<rect x="0" y="0" width="280" height="96" rx="8" fill="rgba(0,0,0,.25)"/>${lim2}<path d="${pts}" fill="none" stroke="${col}" stroke-width="2.4"/>`;
 }
 function render(i) {
   cur = i;
@@ -503,7 +708,7 @@ function render(i) {
     $('m-' + k).textContent = v === null ? '建立中' : sign(v, d) + u;
     $('m-' + k + '-s').textContent = v === null ? '基線還沒建立' : `${lab} 中位數 ${m.toFixed(d === 2 ? 2 : 1)} − 基線 ${bv.toFixed(d === 2 ? 2 : 1)}；超標持續 ${sus.toFixed(1)} / 6 h`;
     const cc = $('m-' + k + '-c'); cc.textContent = v === null ? '不判讀' : (over ? '超標' : '正常');
-    cc.style.background = over ? '#E8827433' : '#22344F'; cc.style.color = over ? '#E88274' : '#8C9AAD';
+    cc.style.background = over ? '#E8827433' : 'rgba(255,255,255,.1)'; cc.style.color = over ? '#E88274' : '#9AA8BA';
     const bar = $('m-' + k + '-b'); bar.style.width = Math.min(100, sus / 6 * 100) + '%'; bar.style.background = sus >= 6 ? '#E88274' : '#E0B262';
   });
   mini($('m-tph'), ph, i, gray ? null : b.ph + 0.4, 7.0, 8.1, '#E0B262');
@@ -512,7 +717,10 @@ function render(i) {
   $('m-log').innerHTML = ev.map(([k, txt]) => { const cc = clock(H[k]); return `<div class="pcard"><div class="pm">${cc.d} ${cc.t}</div>${txt}</div>`; }).join('');
   $('b-time').textContent = `第 ${h.toFixed(1)} h（${c.d} ${c.t}）`;
   $('b-seg').textContent = `${s ? 'B' : 'A'} 段，換條後 ${ts[i].toFixed(1)} h`;
-  $('b-slider').value = i;
+  const sl = $('b-slider');
+  sl.value = i;
+  sl.style.setProperty('--p', (i / (N - 1) * 100).toFixed(2) + '%');
+  document.querySelectorAll('#b-presets [data-t]').forEach(x => x.classList.toggle('on', +x.dataset.t === i));
   $('b-sp').textContent = `${SP[i].toFixed(1)} / 6 h`; $('b-sd').textContent = `${SD[i].toFixed(1)} / 6 h`;
   [['b-spb', SP[i]], ['b-sdb', SD[i]]].forEach(([id, v]) => { const e = $(id); e.style.width = Math.min(100, v / 6 * 100) + '%'; e.style.background = v >= 6 ? 'var(--coral)' : 'var(--gold)'; });
   document.querySelectorAll('#b-rules .rule').forEach(r => r.classList.toggle('on', r.dataset.l === LT[i]));
@@ -523,61 +731,87 @@ $('b-rules').innerHTML = [
   ['green', 'ΔpH < +0.4 且 ΔT_rel < +2.2°C'],
   ['yellow', '任一項超標並持續 6 h，縮短掃描間隔'],
   ['red', '兩項都超標並持續 6 h，通知儘速就醫']
-].map(([k, t]) => `<div class="rule" data-l="${k}" style="color:${LIGHT[k].c}"><b><i style="background:${LIGHT[k].c}"></i>${LIGHT[k].n}</b><span>${t}</span></div>`).join('');
+].map(([k, t]) => `<div class="rule" data-l="${k}" style="color:${LIGHT[k].c}"><b><i></i>${LIGHT[k].n}</b><span>${t}</span></div>`).join('');
 
 const fig = $('b-fig');
 function drawFig() {
   const W = fig.clientWidth, Hh = fig.clientHeight;
   if (!W || !Hh) return;
-  const ml = 44, mr = 12, top = 22, band = 14, axis = 22, gap = 30;
-  const ph1 = (Hh - top - gap - band - axis - 10) * 0.52, dt1 = (Hh - top - gap - band - axis - 10) * 0.48;
-  const pTop = top, dTop = top + ph1 + gap, bTop = dTop + dt1 + 10;
-  const X = h => ml + h / 72 * (W - ml - mr);
+  const ml = 46, mr = 14, top = 28, band = 16, axis = 24, gap = 36;
+  const avail = Hh - top - gap - band - axis - 16, ph1 = avail * 0.52, dt1 = avail * 0.48;
+  const pTop = top, dTop = top + ph1 + gap, bTop = dTop + dt1 + 16, PW = W - ml - mr;
+  const X = h => ml + h / 72 * PW;
   const YP = v => pTop + ph1 - (v - 7.0) / 1.1 * ph1, YD = v => dTop + dt1 - v / 4 * dt1;
-  let o = '';
-  [0, CHANGE].forEach(s0 => {
-    o += `<rect x="${X(s0)}" y="${pTop}" width="${X(s0 + 1) - X(s0)}" height="${bTop - pTop}" fill="var(--gray)" fill-opacity=".24"/>`;
-    o += `<rect x="${X(s0 + 1)}" y="${pTop}" width="${X(s0 + 4) - X(s0 + 1)}" height="${bTop - pTop}" fill="var(--gray)" fill-opacity=".12"/>`;
+  let o = `<defs><linearGradient id="fgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0B262" stop-opacity=".3"/><stop offset="1" stop-color="#E0B262" stop-opacity="0"/></linearGradient>`
+    + `<linearGradient id="fgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BC4A6" stop-opacity=".3"/><stop offset="1" stop-color="#6BC4A6" stop-opacity="0"/></linearGradient>`
+    + `<clipPath id="cpP"><rect x="${ml}" y="${pTop}" width="${PW}" height="${ph1}" rx="8"/></clipPath><clipPath id="cpD"><rect x="${ml}" y="${dTop}" width="${PW}" height="${dt1}" rx="8"/></clipPath></defs>`;
+  o += `<rect x="${ml}" y="${pTop}" width="${PW}" height="${ph1}" rx="8" fill="var(--well)"/><rect x="${ml}" y="${dTop}" width="${PW}" height="${dt1}" rx="8" fill="var(--well)"/>`;
+  const panes = [['cpP', pTop, ph1, YP, ph, 'fgP', 'var(--gold)', 0.4, 'ph'], ['cpD', dTop, dt1, YD, dt, 'fgD', 'var(--teal)', 2.2, 'dt']];
+  panes.forEach(([cp, y0, hh, Y, arr, grad, col, lim, key]) => {
+    let g = '';
+    [0, CHANGE].forEach(s0 => {
+      g += `<rect x="${X(s0)}" y="${y0}" width="${X(s0 + 1) - X(s0)}" height="${hh}" fill="var(--gray)" fill-opacity=".22"/>`;
+      g += `<rect x="${X(s0 + 1)}" y="${y0}" width="${X(s0 + 4) - X(s0 + 1)}" height="${hh}" fill="var(--gray)" fill-opacity=".1"/>`;
+    });
+    [[0, 0, CHANGE], [1, CHANGE, 72]].forEach(([s, a, z]) => {
+      const bv = base[s][key], x0 = X(a + 4), x1 = X(z);
+      g += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${Math.max(0, Y(bv + lim) - y0)}" fill="var(--coral)" fill-opacity=".07"/>`;
+      g += `<line x1="${x0}" x2="${x1}" y1="${Y(bv)}" y2="${Y(bv)}" stroke="var(--teal)" stroke-opacity=".8" stroke-dasharray="6 4"/>`;
+      g += `<line x1="${x0}" x2="${x1}" y1="${Y(bv + lim)}" y2="${Y(bv + lim)}" stroke="var(--coral)" stroke-dasharray="6 4"/>`;
+    });
+    [[0, 215], [216, N - 1]].forEach(([a, z]) => {
+      const line = (from, to) => { let d = ''; for (let k = from; k <= to; k++) d += (k === from ? 'M' : 'L') + X(H[k]).toFixed(1) + ' ' + Y(arr[k]).toFixed(1); return d; };
+      g += `<path d="${line(a, z)}" fill="none" stroke="${col}" stroke-opacity=".22" stroke-width="2"/>`;
+      const zz = Math.min(z, cur);
+      if (zz > a) {
+        const d = line(a, zz);
+        g += `<path d="${d} L${X(H[zz]).toFixed(1)} ${y0 + hh} L${X(H[a]).toFixed(1)} ${y0 + hh} Z" fill="url(#${grad})"/>`;
+        g += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round"/>`;
+      }
+    });
+    o += `<g clip-path="url(#${cp})">${g}</g>`;
   });
-  [7.2, 7.4, 7.6, 7.8, 8.0].forEach(v => { o += `<line x1="${ml}" x2="${W - mr}" y1="${YP(v)}" y2="${YP(v)}" stroke="var(--line)"/><text x="${ml - 6}" y="${YP(v) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${v.toFixed(1)}</text>`; });
-  [1, 2, 3].forEach(v => { o += `<line x1="${ml}" x2="${W - mr}" y1="${YD(v)}" y2="${YD(v)}" stroke="var(--line)"/><text x="${ml - 6}" y="${YD(v) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${v}</text>`; });
-  o += `<text x="${ml}" y="${pTop - 8}" font-size="13" font-weight="700" fill="var(--gold)">pH</text>`;
-  o += `<text x="${ml}" y="${dTop - 8}" font-size="13" font-weight="700" fill="var(--teal)">同足溫差 ΔT（°C）</text>`;
-  [[0, 0, CHANGE], [1, CHANGE, 72]].forEach(([s, a, z]) => {
-    const b = base[s], x0 = X(a + 4), x1 = X(z);
-    o += `<line x1="${x0}" x2="${x1}" y1="${YP(b.ph)}" y2="${YP(b.ph)}" stroke="var(--teal)" stroke-dasharray="6 4"/>`;
-    o += `<line x1="${x0}" x2="${x1}" y1="${YP(b.ph + 0.4)}" y2="${YP(b.ph + 0.4)}" stroke="var(--coral)" stroke-dasharray="6 4"/>`;
-    o += `<line x1="${x0}" x2="${x1}" y1="${YD(b.dt)}" y2="${YD(b.dt)}" stroke="var(--teal)" stroke-dasharray="6 4"/>`;
-    o += `<line x1="${x0}" x2="${x1}" y1="${YD(b.dt + 2.2)}" y2="${YD(b.dt + 2.2)}" stroke="var(--coral)" stroke-dasharray="6 4"/>`;
-  });
-  if (W >= 520) o += `<text x="${X(40.5)}" y="${YP(base[1].ph + 0.4) - 6}" font-size="12" font-weight="700" fill="var(--coral)">本段基線 ＋0.4</text>`;
-  o += `<line x1="${X(CHANGE)}" x2="${X(CHANGE)}" y1="${pTop - 4}" y2="${bTop}" stroke="var(--ink)" stroke-dasharray="4 4"/>`;
-  o += `<text x="${X(CHANGE) + 6}" y="${pTop + 12}" font-size="12" font-weight="700" fill="var(--ink)">換條</text>`;
-  const path = (arr, Y, a, z) => { let d = ''; for (let k = a; k <= z; k++) { if (k === 216) d += 'M'; else d += k === a ? 'M' : 'L'; d += X(H[k]).toFixed(1) + ' ' + Y(arr[k]).toFixed(1); } return d; };
-  o += `<path d="${path(ph, YP, 0, N - 1)}" fill="none" stroke="var(--gold)" stroke-opacity=".25" stroke-width="2"/>`;
-  o += `<path d="${path(dt, YD, 0, N - 1)}" fill="none" stroke="var(--teal)" stroke-opacity=".25" stroke-width="2"/>`;
-  o += `<path d="${path(ph, YP, 0, cur)}" fill="none" stroke="var(--gold)" stroke-width="2.6"/>`;
-  o += `<path d="${path(dt, YD, 0, cur)}" fill="none" stroke="var(--teal)" stroke-width="2.6"/>`;
+  [7.2, 7.4, 7.6, 7.8, 8.0].forEach(v => { o += `<text x="${ml - 8}" y="${YP(v) + 4}" text-anchor="end" font-size="13" fill="var(--muted)">${v.toFixed(1)}</text>`; });
+  [1, 2, 3].forEach(v => { o += `<text x="${ml - 8}" y="${YD(v) + 4}" text-anchor="end" font-size="13" fill="var(--muted)">${v}</text>`; });
+  o += `<text x="${ml}" y="${pTop - 10}" font-size="13" font-weight="700" fill="var(--gold)">pH</text>`;
+  o += `<text x="${ml}" y="${dTop - 10}" font-size="13" font-weight="700" fill="var(--teal)">同足溫差 ΔT（°C）</text>`;
+  if (W >= 520) o += `<text x="${X(40.5)}" y="${YP(base[1].ph + 0.4) - 7}" font-size="13" font-weight="700" fill="var(--coral)" paint-order="stroke" stroke="var(--well)" stroke-width="4">本段基線 ＋0.4</text>`;
+  o += `<line x1="${X(CHANGE)}" x2="${X(CHANGE)}" y1="${pTop - 4}" y2="${bTop}" stroke="var(--ink)" stroke-opacity=".7" stroke-dasharray="4 4"/>`;
+  o += `<text x="${X(CHANGE) + 6}" y="${pTop + 16}" font-size="13" font-weight="700" fill="var(--ink)">換條</text>`;
   for (let k = 0; k < N - 1; k++) {
     o += `<rect x="${X(H[k]).toFixed(1)}" y="${bTop}" width="${(X(H[k + 1]) - X(H[k]) + 0.6).toFixed(1)}" height="${band}" fill="${LIGHT[LT[k]].c}" fill-opacity="${k <= cur ? 0.95 : 0.18}"/>`;
   }
+  o += `<text x="${ml - 8}" y="${bTop + 12}" text-anchor="end" font-size="13" fill="var(--muted)">燈號</text>`;
   const step = W < 520 ? 24 : 12;
-  for (let hh = 0; hh <= 72; hh += step) o += `<text x="${X(hh)}" y="${bTop + band + 16}" text-anchor="middle" font-size="12" fill="var(--muted)">${hh} h</text>`;
+  for (let hh = 0; hh <= 72; hh += step) o += `<text x="${X(hh)}" y="${bTop + band + 18}" text-anchor="${hh === 0 ? 'start' : hh === 72 ? 'end' : 'middle'}" font-size="13" fill="var(--muted)">${hh} h</text>`;
   const xc = X(H[cur]);
   o += `<line x1="${xc}" x2="${xc}" y1="${pTop - 4}" y2="${bTop + band}" stroke="var(--ink)" stroke-width="1.6"/>`;
-  o += `<circle cx="${xc}" cy="${YP(ph[cur])}" r="5" fill="var(--gold)" stroke="var(--panel)" stroke-width="2"/>`;
-  o += `<circle cx="${xc}" cy="${YD(dt[cur])}" r="5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/>`;
+  const tag = (y, txt, col) => {
+    const w = txt.length * 7.6 + 16, right = xc + 14 + w < W - mr, x = right ? xc + 10 : xc - 10 - w;
+    return `<rect x="${x.toFixed(1)}" y="${(y - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="7" fill="var(--panel2)" stroke="${col}"/><text x="${(x + w / 2).toFixed(1)}" y="${(y + 4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${txt}</text>`;
+  };
+  o += `<circle cx="${xc}" cy="${YP(ph[cur])}" r="5.5" fill="var(--gold)" stroke="var(--panel)" stroke-width="2"/>`;
+  o += `<circle cx="${xc}" cy="${YD(dt[cur])}" r="5.5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/>`;
+  o += tag(YP(ph[cur]), 'pH ' + ph[cur].toFixed(2), 'var(--gold)');
+  o += tag(YD(dt[cur]), dt[cur].toFixed(1) + '°C', 'var(--teal)');
   fig.innerHTML = o;
 }
 const figObs = new ResizeObserver(drawFig);
 figObs.observe(fig);
+function stopPlay() {
+  if (playT) { clearInterval(playT); playT = null; }
+  const b = $('b-play');
+  b.classList.remove('playing');
+  b.querySelector('span').textContent = '播放 72 h';
+}
 $('b-slider').addEventListener('input', e => { stopPlay(); render(+e.target.value); });
-document.querySelectorAll('.presets [data-t]').forEach(b => b.addEventListener('click', () => { stopPlay(); render(+b.dataset.t); }));
-function stopPlay() { if (playT) { clearInterval(playT); playT = null; $('b-play').textContent = '播放 72 h'; } }
+document.querySelectorAll('#b-presets [data-t]').forEach(b => b.addEventListener('click', () => { stopPlay(); render(+b.dataset.t); }));
 $('b-play').onclick = () => {
   if (playT) { stopPlay(); return; }
   if (cur >= N - 1) render(0);
-  $('b-play').textContent = '暫停';
+  const b = $('b-play');
+  b.classList.add('playing');
+  b.querySelector('span').textContent = '暫停';
   playT = setInterval(() => { if (cur >= N - 1) { stopPlay(); return; } render(cur + 1); }, 60);
 };
 $('handset').addEventListener('click', e => { const b = e.target.closest('[data-scr]'); if (b) openScr(b.dataset.scr); });
@@ -602,71 +836,129 @@ render(cur);
 
 /* ---------- tab 3: exploded layers ---------- */
 const INFO = {
-  l4: { n: 'L4 透明 PU 透濕膜', col: 'var(--gray)', lv: 4, a: 116,
+  l4: { n: 'L4 透明 PU 透濕膜', col: '#C4D2E2', m: '最上層',
     t: 'L4 透明 PU 透濕膜＋矽膠邊框', b: '擋水、擋外部細菌，水氣可以散出，避免傷口周圍皮膚泡軟。透明，不拆敷料也看得到傷口。',
     tr: '設計取捨：為什麼不用 PDMS？PDMS 幾乎不透濕，長時間貼著會讓周圍皮膚浸潤。' },
-  l3: { n: 'L3 泡棉環＋基礎劑量', col: 'var(--teal)', lv: 3, a: 112,
+  l3: { n: 'L3 泡棉環＋基礎劑量', col: '#3E8D79', m: '0.5% PHMB',
     t: 'L3 泡棉環（含 0.5% PHMB 基礎劑量）', b: '吸收滲液，中央挖空當觀察窗。泡棉裡的 0.5% PHMB 從貼上就開始作用，參考市售 PHMB 泡棉敷料的濃度。',
     tr: '設計取捨：為什麼要基礎劑量？慢性傷口常一開始就偏鹼，只靠 pH 觸發會太早或來不及。' },
-  l2: { n: 'L2 感測條（電極朝下）', col: 'var(--gold)', lv: 2, a: 30,
+  l2: { n: 'L2 感測條（電極朝下）', col: '#E0B262', m: '1 cm²',
     t: 'L2 1 cm² PET 感測條（電極朝下，隨換藥換新）', b: 'PANI pH 工作電極、PVB 包覆的 Ag/AgCl 參考電極和傷口端 NTC。工廠對位貼在觀察窗正中；接頭裡的 ID 電阻讓 App 知道換了新條。',
     tr: '設計取捨：為什麼感測條要能單獨換？電極碰滲液會老化，丟掉的只有便宜的部分，模組留下重複用。' },
-  l1: { n: 'L1 矽膠網＋S100 微粒', col: 'var(--coral)', lv: 1, a: 112,
+  l1: { n: 'L1 矽膠網＋S100 微粒', col: '#B0606E', m: '貼傷口',
     t: 'L1 多孔矽膠網＋Eudragit S100 包覆 PHMB', b: '不沾黏，換藥時不扯傷肉芽。加強劑量包在 S100 微粒裡：pH ≤ 6.5 幾乎不放，偏鹼才溶解（7.4 啟動 ＝ 24 h 累積 ≥ 50%）。感測條正下方開孔不放微粒。',
     tr: '設計取捨：為什麼不用 Chitosan、PLGA、銀？Chitosan 酸性才溶；PLGA 水解產酸干擾 pH；Ag⁺ 會被 PANI 還原。' },
-  ext: { n: '腳踝模組（重複使用）', col: 'var(--teal)',
+  ext: { n: '腳踝模組（重複使用）', col: '#2C4A6C', m: 'NFC＋電池',
     t: '腳踝模組（可重複使用，限單一病人）', b: 'NFC 晶片（NXP NHS3152）、CR2032 電池和第二顆 NTC（同足參考溫度）都在腳踝。每 10 分鐘記一筆，手機貼近 5 cm 內讀取；以 5 點磁吸接頭連接感測條。',
     tr: '設計取捨：為什麼電子不放在足底？走路時足底受壓最大，硬的晶片和電池壓在潰瘍上會讓傷口更難好。' }
 };
 const ORDER = ['l4', 'l3', 'l2', 'l1', 'ext'];
-$('iso-btns').innerHTML = ORDER.map(k => `<button class="btn" data-k="${k}"><i style="background:${INFO[k].col}"></i>${INFO[k].n}</button>`).join('');
-let isoKey = 'l2', theta = Math.PI / 4;
-const proj = (x, y, cx, cy) => { const c = Math.cos(theta), s = Math.sin(theta); return [cx + x * c - y * s, cy + (x * s + y * c) * 0.45]; };
-const quad = (a, cx, cy) => [[-a, -a], [a, -a], [a, a], [-a, a]].map(([x, y]) => proj(x, y, cx, cy).map(v => v.toFixed(1)).join(',')).join(' ');
-const maxX = (a, cx, cy) => Math.max(...[[-a, -a], [a, -a], [a, a], [-a, a]].map(([x, y]) => proj(x, y, cx, cy)[0]));
-function drawIso() {
-  const e = +$('iso-e').value / 100, gap = 12 + e * 54, cx = 340, base0 = 360;
-  const Y = lv => base0 - gap * lv;
-  let o = `<polygon points="${quad(120, cx, base0)}" fill="var(--coral)" fill-opacity=".10" stroke="var(--line2)" stroke-dasharray="5 4"/>`;
-  o += `<text x="${cx}" y="452" text-anchor="middle" font-size="13" fill="var(--muted)">足底潰瘍傷口</text>`;
-  const layer = (k, extra) => {
-    const L = INFO[k], on = isoKey === k, y = Y(L.lv);
-    let g = `<g data-k="${k}" style="cursor:pointer"><polygon points="${quad(L.a, cx, y)}" fill="${L.col}" fill-opacity="${on ? 0.38 : 0.16}" stroke="${L.col}" stroke-width="${on ? 2.6 : 1.4}"/>${extra(y)}</g>`;
-    if (e > 0.25) {
-      const x0 = maxX(L.a, cx, y) + 8;
-      g += `<line x1="${x0.toFixed(1)}" x2="520" y1="${y}" y2="${y}" stroke="${L.col}" stroke-width="1.2"/><text x="528" y="${y + 5}" font-size="14" font-weight="700" fill="${on ? 'var(--ink)' : 'var(--muted)'}">${L.n}</text>`;
+$('iso-btns').innerHTML = ORDER.map(k => `<button class="lb" data-k="${k}"><i style="background:${INFO[k].col}"></i>${INFO[k].n}<small>${INFO[k].m}</small></button>`).join('');
+const SLAB = {
+  l1: { lv: 1, a: 110, th: 6, z0: 0, hole: 30, top: '#5B3B48', s1: '#4A2F3A', s2: '#38232D', st: '#E88274' },
+  l2: { lv: 2, a: 32, b: 19, th: 3, z0: 6, top: '#ECE5D2', s1: '#C5BDA6', s2: '#A39C88', st: '#E0B262' },
+  l3: { lv: 3, a: 104, th: 18, z0: 6, hole: 40, top: '#2E6D5F', s1: '#235448', s2: '#1A4039', st: '#6BC4A6' },
+  l4: { lv: 4, a: 118, th: 3, z0: 24, top: 'url(#isoFilm)', s1: 'rgba(200,214,230,.38)', s2: 'rgba(200,214,230,.26)', st: '#C4D2E2' },
+  skin: { a: 140, th: 16, top: 'url(#isoSkin)', s1: '#7A4B48', s2: '#5E3838', st: '#C99A88' }
+};
+const NRM = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const TILT = 0.46, CX = 340, BY = 330;
+let isoKey = 'l2', theta = Math.PI / 5;
+let s3 = 5;
+const r3 = () => (s3 = s3 * 16807 % 2147483647) / 2147483647;
+const DOSE = [];
+while (DOSE.length < 24) { const x = r3() * 196 - 98, y = r3() * 196 - 98; if (Math.abs(x) > 48 || Math.abs(y) > 48) DOSE.push([x, y]); }
+const P = (x, y, z) => { const c = Math.cos(theta), s = Math.sin(theta); return [CX + x * c - y * s, BY + (x * s + y * c) * TILT - z]; };
+const pt = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+const facing = i => { const [nx, ny] = NRM[i]; return nx * Math.sin(theta) + ny * Math.cos(theta) > 0; };
+const lit = i => { const [nx, ny] = NRM[i]; return nx * Math.cos(theta) - ny * Math.sin(theta) > 0; };
+function slab(L, z, sel) {
+  const a = L.a, b = L.b || L.a, Q = [[-a, -b], [a, -b], [a, b], [-a, b]];
+  const T = Q.map(([x, y]) => P(x, y, z + L.th)), B = Q.map(([x, y]) => P(x, y, z));
+  let g = '';
+  for (let i = 0; i < 4; i++) {
+    if (!facing(i)) continue;
+    const j = (i + 1) % 4;
+    g += `<path d="M${pt(T[i])} L${pt(T[j])} L${pt(B[j])} L${pt(B[i])} Z" fill="${lit(i) ? L.s1 : L.s2}" stroke="${L.st}" stroke-opacity=".3"/>`;
+  }
+  let d = `M${T.map(pt).join(' L')} Z`;
+  if (L.hole) {
+    const h = L.hole, HQ = [[-h, -h], [h, -h], [h, h], [-h, h]];
+    const HT = HQ.map(([x, y]) => P(x, y, z + L.th)), HB = HQ.map(([x, y]) => P(x, y, z));
+    for (let i = 0; i < 4; i++) {
+      if (facing(i)) continue;
+      const j = (i + 1) % 4;
+      g += `<path d="M${pt(HT[i])} L${pt(HT[j])} L${pt(HB[j])} L${pt(HB[i])} Z" fill="${L.s2}"/>`;
     }
-    return g;
-  };
-  o += layer('l1', y => {
-    let s = `<polygon points="${quad(34, cx, y)}" fill="var(--bg)" stroke="var(--muted)" stroke-dasharray="4 3"/>`;
-    [-84, -42, 0, 42, 84].forEach(a => [-84, -42, 0, 42, 84].forEach(b => {
-      if (Math.abs(a) < 40 && Math.abs(b) < 40) return;
-      const [px, py] = proj(a, b, cx, y);
-      s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="var(--gold)" stroke="var(--teal)" stroke-width="1.6"/>`;
-    }));
-    return s;
+    d += ` M${HT.map(pt).join(' L')} Z`;
+  }
+  g += `<path d="${d}" fill="${L.top}" fill-rule="evenodd" stroke="${sel ? '#F4ECD9' : L.st}" stroke-width="${sel ? 2.4 : 1.3}" stroke-linejoin="round"/>`;
+  return { g, T };
+}
+const dots = (pts, z, r, fill, extra = '') => pts.map(([x, y]) => P(x, y, z)).sort((p, q) => p[1] - q[1])
+  .map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${fill}"${extra}/>`).join('');
+const grid = (from, to, step, skip) => { const out = []; for (let x = from; x <= to; x += step) for (let y = from; y <= to; y += step) if (Math.abs(x) > skip || Math.abs(y) > skip) out.push([x, y]); return out; };
+function drawIso() {
+  const ev = +$('iso-e').value, e = ev / 100, gap = e * 44;
+  $('iso-e').style.setProperty('--p', ev + '%');
+  document.querySelectorAll('[data-e]').forEach(b => b.classList.toggle('on', +b.dataset.e === ev));
+  const zOf = k => SLAB[k].z0 + gap * SLAB[k].lv + (isoKey === k && e > 0.15 ? 10 : 0);
+  const labels = [];
+  let o = '';
+  const zs = -(4 + e * 30) - SLAB.skin.th;
+  const sk = slab(SLAB.skin, zs, false);
+  o += sk.g;
+  const zst = zs + SLAB.skin.th;
+  const circ = (r, z) => Array.from({ length: 28 }, (_, k) => P(r * Math.cos(k / 28 * 2 * Math.PI), r * Math.sin(k / 28 * 2 * Math.PI), z));
+  o += `<path d="M${circ(58, zst).map(pt).join(' L')} Z" fill="url(#isoWound)" stroke="#E07A7E" stroke-opacity=".5"/>`;
+  o += `<path d="M${[[-112, -112], [112, -112], [112, 112], [-112, 112]].map(([x, y]) => pt(P(x + 6, y + 6, zst))).join(' L')} Z" fill="#000" fill-opacity="${(0.28 - e * 0.12).toFixed(2)}"/>`;
+  labels.push(['skin', '足底皮膚與潰瘍', '#C99A88', sk.T, zst]);
+  const l1 = slab(SLAB.l1, zOf('l1'), isoKey === 'l1');
+  const z1 = zOf('l1') + SLAB.l1.th;
+  let g1 = l1.g + dots(grid(-98, 98, 14, 34).filter(([x, y]) => (x + y) % 28 !== 0), z1, 1.6, '#24161E');
+  g1 += dots(grid(-84, 84, 28, 34), z1, 4.6, 'url(#isoCap)', ' stroke="#6BC4A6" stroke-width="1.4"');
+  o += `<g data-k="l1" style="cursor:pointer">${g1}</g>`;
+  labels.push(['l1', INFO.l1.n, '#E88274', l1.T, z1]);
+  const l2 = slab(SLAB.l2, zOf('l2'), isoKey === 'l2');
+  const z2 = zOf('l2') + SLAB.l2.th;
+  let g2 = l2.g;
+  [[-18, '#4E9A5C'], [0, '#C7CCD1'], [18, '#2B2B2B']].forEach(([x, c]) => {
+    g2 += `<path d="M${[[x - 6, -8], [x + 6, -8], [x + 6, 8], [x - 6, 8]].map(([a, b]) => pt(P(a, b, z2))).join(' L')} Z" fill="${c}" fill-opacity=".85"/>`;
   });
-  const y2 = Y(2), [rx, ry] = proj(-30, 0, cx, y2);
-  o += `<path d="M${rx.toFixed(1)} ${ry.toFixed(1)} L170 ${y2} l-8 -10 l-10 20 l-10 -20 l-10 20 l-8 -10 L124 ${y2}" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round"/>`;
-  o += layer('l2', y => { const [a1, b1] = proj(0, 0, cx, y); return `<circle cx="${a1}" cy="${b1}" r="4" fill="var(--gold)"/>`; });
-  o += layer('l3', y => {
-    let s = `<polygon points="${quad(46, cx, y)}" fill="var(--bg)" fill-opacity=".85" stroke="var(--ink)" stroke-width="1.1" stroke-dasharray="4 3"/>`;
-    [-90, -70, 70, 90].forEach(a => [-80, -20, 40, 90].forEach(b => { const [px, py] = proj(a, b, cx, y); s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.2" fill="var(--teal)"/>`; }));
-    return s;
+  const cs = P(-32, 0, z2 - 1.5), modY = Math.max(120, Math.min(380, P(0, 0, z2)[1]));
+  const cable = `M${pt(cs)} C${(cs[0] - 50).toFixed(1)} ${cs[1].toFixed(1)} 190 ${modY.toFixed(1)} 128 ${modY.toFixed(1)}`;
+  g2 += `<path d="${cable}" fill="none" stroke="#0B1524" stroke-width="6" stroke-linecap="round"/><path d="${cable}" fill="none" stroke="#E0B262" stroke-width="2.6" stroke-linecap="round"/>`;
+  o += `<g data-k="l2" style="cursor:pointer">${g2}</g>`;
+  labels.push(['l2', INFO.l2.n, '#E0B262', l2.T, z2]);
+  const l3 = slab(SLAB.l3, zOf('l3'), isoKey === 'l3');
+  const z3 = zOf('l3') + SLAB.l3.th;
+  let g3 = l3.g + dots(grid(-96, 96, 14, 46), z3, 2.1, '#1D4940') + dots(DOSE, z3, 2.2, '#9BE8CD');
+  o += `<g data-k="l3" style="cursor:pointer">${g3}</g>`;
+  labels.push(['l3', INFO.l3.n, '#6BC4A6', l3.T, z3]);
+  const l4 = slab(SLAB.l4, zOf('l4'), isoKey === 'l4');
+  const z4 = zOf('l4') + SLAB.l4.th;
+  let g4 = l4.g + `<path d="M${[[-104, -104], [104, -104], [104, 104], [-104, 104]].map(([x, y]) => pt(P(x, y, z4))).join(' L')} Z" fill="none" stroke="#C4D2E2" stroke-opacity=".55" stroke-dasharray="5 4"/>`;
+  o += `<g data-k="l4" style="cursor:pointer">${g4}</g>`;
+  labels.push(['l4', INFO.l4.n, '#C4D2E2', l4.T, z4]);
+  const narrow = $('iso-wrap').clientWidth < 560;
+  $('iso').setAttribute('viewBox', narrow ? '0 20 560 460' : '0 0 760 480');
+  if (e > 0.3 && !narrow) labels.forEach(([k, name, col, T, z]) => {
+    const yc = P(0, 0, z)[1], x0 = Math.max(...T.map(p => p[0])) + 8, on = isoKey === k;
+    o += `<line x1="${x0.toFixed(1)}" x2="548" y1="${yc.toFixed(1)}" y2="${yc.toFixed(1)}" stroke="${col}" stroke-opacity=".7"/><circle cx="${x0.toFixed(1)}" cy="${yc.toFixed(1)}" r="2.5" fill="${col}"/>`;
+    o += `<text x="556" y="${(yc + 5).toFixed(1)}" font-size="14" font-weight="700" fill="${on ? '#F4ECD9' : '#A9B5C6'}"${k === 'skin' ? '' : ` data-k="${k}" style="cursor:pointer"`}>${name}</text>`;
   });
-  o += layer('l4', () => '');
   const onX = isoKey === 'ext';
-  o += `<g data-k="ext" style="cursor:pointer"><rect x="10" y="${y2 - 46}" width="114" height="92" rx="12" fill="var(--panel)" stroke="var(--teal)" stroke-width="${onX ? 2.8 : 1.6}"/>
-    <text x="67" y="${y2 - 18}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">腳踝模組</text>
-    <text x="67" y="${y2 + 4}" text-anchor="middle" font-size="12" fill="var(--body)">NFC＋電池</text>
-    <text x="67" y="${y2 + 24}" text-anchor="middle" font-size="12" fill="var(--muted)">NTC #2</text></g>`;
-  $('iso').innerHTML = o;
+  o += `<g data-k="ext" style="cursor:pointer"><rect x="14" y="${(modY - 52).toFixed(1)}" width="114" height="104" rx="18" fill="url(#isoMod)" stroke="${onX ? '#F4ECD9' : '#40618C'}" stroke-width="${onX ? 2.4 : 1.4}"/>
+    <circle cx="71" cy="${(modY - 24).toFixed(1)}" r="12" fill="#6BC4A6" fill-opacity=".22"/><circle cx="71" cy="${(modY - 24).toFixed(1)}" r="6" fill="#6BC4A6"/>
+    <text x="71" y="${(modY + 6).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="#F4ECD9">腳踝模組</text>
+    <text x="71" y="${(modY + 26).toFixed(1)}" text-anchor="middle" font-size="13" fill="#A9B5C6">NFC＋電池</text>
+    <text x="71" y="${(modY + 43).toFixed(1)}" text-anchor="middle" font-size="13" fill="#A9B5C6">NTC #2</text></g>`;
+  $('iso-g').innerHTML = o;
 }
 function pickIso(k) {
   isoKey = k;
   $('iso-t').textContent = INFO[k].t; $('iso-b').textContent = INFO[k].b; $('iso-tr').textContent = INFO[k].tr;
-  document.querySelectorAll('#iso-btns .btn').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  document.querySelectorAll('#iso-btns .lb').forEach(b => b.classList.toggle('on', b.dataset.k === k));
   drawIso();
 }
 $('iso-btns').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) pickIso(b.dataset.k); });
@@ -674,6 +966,8 @@ $('iso').addEventListener('click', e => { const g = e.target.closest('[data-k]')
 $('iso-e').addEventListener('input', drawIso);
 document.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => { $('iso-e').value = b.dataset.e; drawIso(); }));
 const wrapEl = $('iso-wrap');
+const isoObs = new ResizeObserver(() => { if (!$('v-struct').hidden) drawIso(); });
+isoObs.observe(wrapEl);
 let dragX = null;
 wrapEl.addEventListener('pointerdown', e => { dragX = e.clientX; });
 wrapEl.addEventListener('pointermove', e => { if (dragX === null) return; theta += (e.clientX - dragX) * 0.01; dragX = e.clientX; drawIso(); });
